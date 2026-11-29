@@ -154,6 +154,52 @@
     btn.addEventListener('click',function(){ var open=nav.classList.toggle('open'); btn.setAttribute('aria-expanded', open?'true':'false'); });
     inner.querySelectorAll('.mm-links a').forEach(function(a){ a.addEventListener('click',function(){ nav.classList.remove('open'); btn.setAttribute('aria-expanded','false'); }); });
   }
+  /* ---------- NEWS CAP (home) ----------
+     Shows only as many news items as fit beside the publications column
+     (the newest four once the columns stack), with a button that reveals
+     the rest in place. Without JS every item shows. New items go at the
+     top of the list in index.html; nothing needs pruning. */
+  function setupNews(){
+    var list=document.querySelector('[data-mm-news]'); if(!list) return;
+    var items=[].slice.call(list.querySelectorAll('.mm-news-item'));
+    var col=list.parentElement, two=col&&col.parentElement, pubs=two&&two.firstElementChild;
+    if(!items.length||!pubs||pubs===col) return;
+    var MIN=3, STACKED=4, open=false, timer=0, lastW=window.innerWidth;
+    var mq=window.matchMedia('(max-width:820px)');
+    var btn=document.createElement('button');
+    btn.type='button'; btn.className='mm-card-link mm-news-more';
+    if(!list.id) list.id='mm-news-list';
+    btn.setAttribute('aria-controls',list.id);
+    list.insertAdjacentElement('afterend',btn);
+    function bottom(el){ return el.lastElementChild.getBoundingClientRect().bottom; }
+    function fit(){
+      var total=items.length, n=total, i;
+      for(i=0;i<total;i++) items[i].hidden=false;
+      btn.hidden=false; btn.textContent='Earlier news';   /* in flow while measuring */
+      if(!open){
+        if(mq.matches) n=Math.min(total,STACKED);
+        else while(n>MIN && bottom(col)>bottom(pubs)+1){ n--; items[n].hidden=true; }
+        for(i=n;i<total;i++) items[i].hidden=true;
+      }
+      btn.hidden=!open&&n===total;
+      btn.setAttribute('aria-expanded',open?'true':'false');
+      btn.textContent=open?'Show fewer ↑':'Earlier news ('+(total-n)+') ↓';
+      return n;
+    }
+    btn.addEventListener('click',function(){
+      var shown=items.filter(function(el){return !el.hidden;}).length;
+      open=!open; fit();
+      if(open){ var first=items[shown]; if(first){ first.setAttribute('tabindex','-1'); first.focus({preventScroll:true}); } }
+      else col.firstElementChild.scrollIntoView({block:'nearest'});   /* back to the News heading, clear of the sticky nav */
+    });
+    window.addEventListener('resize',function(){
+      if(window.innerWidth===lastW) return;   /* height-only changes (mobile URL bar) alter nothing */
+      lastW=window.innerWidth; clearTimeout(timer); timer=setTimeout(fit,80);
+    });
+    if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);   /* web fonts change line heights */
+    window.addEventListener('load',fit);
+    fit();
+  }
   /* ---------- FIGURE LIGHTBOX (studio) ---------- */
   var lbOv=null,lbLast=null;
   var lbState={figs:[],alts:[],caps:[],i:0,n:0,tx0:null};
@@ -254,6 +300,6 @@
       card.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); lbOpen(card); } });
     });
   }
-  function init(){build();wire();setupNav();lbWire();}
+  function init(){build();wire();setupNav();setupNews();lbWire();}
   if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);
 })();

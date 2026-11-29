@@ -115,7 +115,7 @@ body{ background:var(--bg); }
 
 /* ---------- PUBS + NEWS (home) ---------- */
 .mm-two-col{ display:grid; grid-template-columns:1.55fr 1fr; gap:40px; }
-.mm-rowhead{ display:flex; align-items:baseline; justify-content:space-between; margin-bottom:18px; }
+.mm-rowhead{ display:flex; align-items:baseline; justify-content:space-between; margin-bottom:18px; scroll-margin-top:84px; }
 .mm-pub-card{ background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:12px; padding:20px 22px; }
 .mm-pub-card.review{ border-left-color:var(--gold); }
 .mm-pub-meta{ font:400 12.5px 'IBM Plex Sans',system-ui,sans-serif; color:var(--muted2); margin-bottom:5px; }
@@ -127,6 +127,14 @@ body{ background:var(--bg); }
 .mm-news-date{ flex:none; width:64px; font:700 12.5px 'IBM Plex Sans',system-ui,sans-serif; color:var(--accent-text); padding-top:1px; }
 .mm-news-text{ font:400 14.5px/1.5 'IBM Plex Sans',system-ui,sans-serif; color:var(--body); }
 .mm-news-text strong{ font-weight:600; color:var(--ink); }
+.mm-news-list{ display:flex; flex-direction:column; gap:18px; }
+.mm-news-item[hidden]{ display:none; }  /* .mm-news-item sets display:flex, which would beat the UA [hidden] rule */
+.mm-news-item:focus:not(:focus-visible){ outline:none; }  /* first revealed item takes focus when the list expands */
+.mm-news-item:focus-visible{ outline:2px solid var(--accent); outline-offset:4px; border-radius:3px; }
+.mm-news-more{ display:block; margin-top:18px; padding:0; background:none; border:0; }
+.mm-news-more[hidden]{ display:none; }
+.mm-news-more:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; border-radius:3px; }
+.mm-pub-list{ display:flex; flex-direction:column; gap:16px; }
 
 /* ---------- SECTION LABELS + ROWS (about, research, teaching, dispatches) ---------- */
 .mm-seclabel{ font:600 12px 'IBM Plex Sans',system-ui,sans-serif; letter-spacing:.12em; text-transform:uppercase; color:var(--accent-text); margin:34px 0 12px; }
@@ -361,7 +369,8 @@ a.mm-pub-card:focus-visible{ outline:2px solid var(--accent); outline-offset:3px
   .mm-pubgrid{ grid-template-columns:1fr; }
   .mm-bm-grid{ grid-template-columns:1fr; }
   .mm-bm-figure{ margin:0 auto; }
-  .mm-footer-grid{ grid-template-columns:1fr; }
+  .mm-footer-grid{ grid-template-columns:1fr 1fr; }
+  .mm-footer-grid>div:first-child{ grid-column:1 / -1; }
   .mm-name{ font-size:38px; }
   .mm-h1{ font-size:36px; }
 }
@@ -408,6 +417,7 @@ a.mm-pub-card:focus-visible{ outline:2px solid var(--accent); outline-offset:3px
   .mm-tallcard{ padding:19px; }
   .mm-accentcard{ padding:19px; }
   .mm-pub-card{ padding:17px 18px; }
+  .mm-pub-list>.mm-pub-card:nth-child(n+4){ display:none; }
 }
 @media (max-width:480px){
   .mm-nav-inner{ padding:10px 16px; gap:12px; }

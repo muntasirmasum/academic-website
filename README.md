@@ -18,7 +18,7 @@ teaching.html        Courses, mentoring
 studio.html          Data-viz gallery
 404.html             Not-found page
 site.css             All design tokens + .mm-* components (one file)
-site.js              Dark mode, ⌘K search, topic pop-ups, mobile nav
+site.js              Dark mode, ⌘K search, topic pop-ups, mobile nav, home news cap
 DESIGN.md            Design system (design.md spec — tokens + rules)
 DEPLOY.md            Hosting steps (Vercel / GitHub Pages)
 ```
@@ -33,6 +33,10 @@ DEPLOY.md            Hosting steps (Vercel / GitHub Pages)
   array in `site.js` so site search can find it.
 - Chronological lists are newest-first. Colors only via the CSS variables in
   `site.css` (`:root` light / `.quarto-dark` dark) so dark mode keeps working.
+- Home-page news: add the new item at the top of the `data-mm-news` list in
+  `index.html` and leave the rest alone. `site.js` shows only what fits beside
+  the publication cards (the newest four on phones) and tucks the rest behind an
+  "Earlier news" button, so the list never needs pruning.
 
 ## Adding a plain-language summary
 
