@@ -19,6 +19,7 @@ studio.html          Data-viz gallery
 404.html             Not-found page
 site.css             All design tokens + .mm-* components (one file)
 site.js              Dark mode, ⌘K search, topic pop-ups, mobile nav, home news cap + swipe-row counter
+og-card.png          Link-preview image (1200 x 630), built from scripts/og-card.html
 DESIGN.md            Design system (design.md spec — tokens + rules)
 DEPLOY.md            Hosting steps (Vercel / GitHub Pages)
 ```
@@ -33,6 +34,15 @@ DEPLOY.md            Hosting steps (Vercel / GitHub Pages)
   array in `site.js` so site search can find it.
 - Chronological lists are newest-first. Colors only via the CSS variables in
   `site.css` (`:root` light / `.quarto-dark` dark) so dark mode keeps working.
+- Dark mode follows the visitor's system setting until they use the toggle;
+  the choice is then remembered. The rule is in the one-line `<head>` script
+  on every page and in `site.js`, and the two must stay in step.
+- Section headings are real headings: `<h2 class="mm-seclabel">` on interior
+  pages, with `<h3>` for items inside. Write them in sentence case.
+- Copy: no spaced em dashes (use a comma, a colon, or two sentences), and an
+  arrow (↗) only on links that leave the site or open a PDF.
+- Don't publish a placeholder card. `studio.html` keeps unfinished cards in HTML
+  comments marked `PARKED`, with a note on how to restore them.
 - Home-page news: add the new item at the top of the `data-mm-news` list in
   `index.html` and leave the rest alone. `site.js` shows only what fits beside
   the publication cards (the newest four on tablets) and tucks the rest behind an
@@ -42,6 +52,23 @@ DEPLOY.md            Hosting steps (Vercel / GitHub Pages)
   cards), and Selected publications and News become swipe rows that hold every
   item. The rows are plain CSS scroll-snap on the same markup; nothing to edit
   twice.
+
+## Link-preview image
+
+`og-card.png` is what LinkedIn, Bluesky, Slack, and Messages show when a page
+is shared. Its source is `scripts/og-card.html`. After changing the name,
+title, or portrait, re-render it from the site folder with Chrome:
+
+```
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new \
+  --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 \
+  --virtual-time-budget=9000 --user-data-dir="$(mktemp -d)" \
+  --screenshot="$PWD/og-card.png" "file://$PWD/scripts/og-card.html"
+```
+
+(If the folder path contains spaces, percent-encode them in the `file://` URL.)
+Check that the result is exactly 1200 x 630: `sips -g pixelWidth -g pixelHeight og-card.png`.
+Social sites cache previews, so a changed card can take a while to appear.
 
 ## Adding a plain-language summary
 
