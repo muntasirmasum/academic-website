@@ -6,17 +6,26 @@
 
   document.documentElement.classList.add('mm-js');
 
-  /* ---------------- DARK MODE ---------------- */
+  /* ---------------- DARK MODE ----------------
+     A stored choice wins; with none, follow the system setting (the same rule
+     as the inline script in each page's <head>, which runs before first paint). */
   var root = document.documentElement;
+  var sysDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  function storedTheme(){ try{ return localStorage.getItem('mm-theme'); }catch(e){ return null; } }
   function syncThemeColor(){
     var m=document.querySelector('meta[name="theme-color"]');
-    if(m) m.setAttribute('content', root.classList.contains('quarto-dark') ? '#141118' : '#f5f6f8');
+    if(m) m.setAttribute('content', root.classList.contains('quarto-dark') ? '#141118' : '#fcfbfd');
   }
   function applyStored(){
-    try{ if(localStorage.getItem('mm-theme')==='dark') root.classList.add('quarto-dark'); }catch(e){}
+    var t=storedTheme();
+    root.classList.toggle('quarto-dark', t==='dark' || (!t && !!sysDark && sysDark.matches));
     syncThemeColor();
   }
   applyStored();
+  if(sysDark){
+    var onSys=function(){ if(!storedTheme()) applyStored(); };
+    if(sysDark.addEventListener) sysDark.addEventListener('change',onSys); else sysDark.addListener(onSys);
+  }
   function toggleDark(){
     var dark = root.classList.toggle('quarto-dark');
     try{ localStorage.setItem('mm-theme', dark ? 'dark' : 'light'); }catch(e){}
