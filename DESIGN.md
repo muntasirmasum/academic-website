@@ -271,6 +271,12 @@ Token values in the front matter; behavioral notes:
 - **Footer** (`.mm-footer`): surface background, 1.4fr/1fr/1fr grid —
   identity block, Explore links, Elsewhere links; hairline bottom bar with ©.
   At ≤820px the identity block spans the width and the two link lists sit side by side.
+- **Swipe rows** (home, ≤640px): `[data-mm-carousel]` on `.mm-pub-list` and
+  `.mm-news-list` turns the column into a sideways row with native scroll-snap,
+  cards at 86% / 80% width so the next one peeks, bled to the screen edge. A
+  `.mm-car-count` readout ("2 / 15") sits under each row. No arrows, no autoplay.
+- **Quick links** (home, ≤640px): `.mm-quicklinks`, three 44px link tiles that
+  replace the `.mm-grid3` section cards; only one of the two is ever rendered.
 - **Search overlay** (`.mm-ov`, in site.js): ⌘K or `/`, curated index,
   arrow-key navigation. **Topic overlay** reuses the same panel for chip taps.
 - **Body map** (research): 340px figure + driver chips + hover-highlight
@@ -286,7 +292,8 @@ Token values in the front matter; behavioral notes:
   search won't find it.
 - **Do** add home news at the top of the `data-mm-news` list and never prune it;
   `site.js` (`setupNews`) shows what fits beside the publication cards, the newest
-  four once the columns stack, and reveals the rest in place.
+  four once the columns stack, and reveals the rest in place. At ≤640px the list
+  is a swipe row and shows every item.
 - **Do** edit nav/CTA/footer on **all seven pages** — chrome is repeated inline
   (no templating).
 - **Don't** introduce new accent colors, gradients, emoji, or a third typeface.
@@ -309,5 +316,5 @@ line, and Teaching "reach out" — not in the footer.
 `design-port/` layout: seven pages + `404.html`, one `site.css` (tokens +
 all components), one `site.js` (dark-mode persistence + theme-color sync,
 ⌘K search with curated `IDX`/`NAV` arrays, topic pop-ups, hamburger injection
-≤1050px, home news cap). Hamburger and search are progressive enhancements behind the
+≤1050px, home news cap, swipe-row counter). Hamburger and search are progressive enhancements behind the
 `.mm-js` class. Validate this file with `npx @google/design.md lint DESIGN.md`.

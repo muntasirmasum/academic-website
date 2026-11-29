@@ -115,6 +115,7 @@ body{ background:var(--bg); }
 
 /* ---------- PUBS + NEWS (home) ---------- */
 .mm-two-col{ display:grid; grid-template-columns:1.55fr 1fr; gap:40px; }
+.mm-two-col>*{ min-width:0; }  /* lets a horizontal track shrink inside its grid column instead of widening the page */
 .mm-rowhead{ display:flex; align-items:baseline; justify-content:space-between; margin-bottom:18px; scroll-margin-top:84px; }
 .mm-pub-card{ background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:12px; padding:20px 22px; }
 .mm-pub-card.review{ border-left-color:var(--gold); }
@@ -135,6 +136,8 @@ body{ background:var(--bg); }
 .mm-news-more[hidden]{ display:none; }
 .mm-news-more:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; border-radius:3px; }
 .mm-pub-list{ display:flex; flex-direction:column; gap:16px; }
+.mm-quicklinks{ display:none; }  /* phones only: stands in for the three .mm-grid3 cards */
+.mm-car-count{ display:none; }   /* phones only: position readout under a swipe row */
 
 /* ---------- SECTION LABELS + ROWS (about, research, teaching, dispatches) ---------- */
 .mm-seclabel{ font:600 12px 'IBM Plex Sans',system-ui,sans-serif; letter-spacing:.12em; text-transform:uppercase; color:var(--accent-text); margin:34px 0 12px; }
@@ -417,7 +420,20 @@ a.mm-pub-card:focus-visible{ outline:2px solid var(--accent); outline-offset:3px
   .mm-tallcard{ padding:19px; }
   .mm-accentcard{ padding:19px; }
   .mm-pub-card{ padding:17px 18px; }
-  .mm-pub-list>.mm-pub-card:nth-child(n+4){ display:none; }
+  /* Home: section cards become one row of link tiles */
+  .mm-grid3{ display:none; }
+  .mm-quicklinks{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .mm-quicklinks a{ display:flex; align-items:center; justify-content:center; min-height:44px; padding:0 8px; background:var(--surface); border:1px solid var(--border); border-radius:12px; font:600 14.5px 'IBM Plex Sans',system-ui,sans-serif; color:var(--ink); text-decoration:none; }
+  .mm-quicklinks a:active{ border-color:var(--accent); color:var(--accent-text); }
+  .mm-quicklinks a:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
+  /* Home: publications and news become swipe rows (native scroll + snap, no script needed) */
+  .mm-pub-list,.mm-news-list{ flex-direction:row; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; overscroll-behavior-x:contain; -webkit-overflow-scrolling:touch; scrollbar-width:none; margin:0 -20px; padding:6px 20px 8px; scroll-padding-inline:20px; }
+  .mm-pub-list::-webkit-scrollbar,.mm-news-list::-webkit-scrollbar{ display:none; }
+  .mm-pub-list:focus-visible,.mm-news-list:focus-visible{ outline:2px solid var(--accent); outline-offset:-2px; }
+  .mm-pub-list>.mm-pub-card{ flex:0 0 86%; scroll-snap-align:start; }
+  .mm-news-list>.mm-news-item{ flex:0 0 80%; scroll-snap-align:start; flex-direction:column; gap:7px; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:15px 16px; }
+  .mm-news-list>.mm-news-item .mm-news-date{ width:auto; }
+  .mm-car-count{ display:block; text-align:center; margin-top:4px; font:600 12px 'IBM Plex Sans',system-ui,sans-serif; color:var(--muted2); letter-spacing:.02em; }
 }
 @media (max-width:480px){
   .mm-nav-inner{ padding:10px 16px; gap:12px; }
@@ -428,5 +444,6 @@ a.mm-pub-card:focus-visible{ outline:2px solid var(--accent); outline-offset:3px
   .mm-hero{ padding-left:16px; padding-right:16px; }
   .mm-callout-inner{ padding:24px 16px; }
   .mm-footer-grid{ padding:28px 16px; }
+  .mm-pub-list,.mm-news-list{ margin:0 -16px; padding-left:16px; padding-right:16px; scroll-padding-inline:16px; }
   .mm-foot-bottom-inner{ padding:13px 16px; }
 }

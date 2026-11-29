@@ -157,8 +157,9 @@
   /* ---------- NEWS CAP (home) ----------
      Shows only as many news items as fit beside the publications column
      (the newest four once the columns stack), with a button that reveals
-     the rest in place. Without JS every item shows. New items go at the
-     top of the list in index.html; nothing needs pruning. */
+     the rest in place. On phones the list is a swipe row and shows them all.
+     Without JS every item shows. New items go at the top of the list in
+     index.html; nothing needs pruning. */
   function setupNews(){
     var list=document.querySelector('[data-mm-news]'); if(!list) return;
     var items=[].slice.call(list.querySelectorAll('.mm-news-item'));
@@ -166,15 +167,21 @@
     if(!items.length||!pubs||pubs===col) return;
     var MIN=3, STACKED=4, open=false, timer=0, lastW=window.innerWidth;
     var mq=window.matchMedia('(max-width:820px)');
+    var phone=window.matchMedia('(max-width:640px)');   /* swipe row: nothing to cap */
     var btn=document.createElement('button');
     btn.type='button'; btn.className='mm-card-link mm-news-more';
     if(!list.id) list.id='mm-news-list';
     btn.setAttribute('aria-controls',list.id);
     list.insertAdjacentElement('afterend',btn);
-    function bottom(el){ return el.lastElementChild.getBoundingClientRect().bottom; }
+    function bottom(el){   /* lowest edge among the column's rendered children (a display:none child reports 0) */
+      var kids=el.children, b=-Infinity, i, r;
+      for(i=0;i<kids.length;i++){ if(!kids[i].getClientRects().length) continue; r=kids[i].getBoundingClientRect(); if(r.bottom>b) b=r.bottom; }
+      return b;
+    }
     function fit(){
       var total=items.length, n=total, i;
       for(i=0;i<total;i++) items[i].hidden=false;
+      if(phone.matches){ btn.hidden=true; return total; }
       btn.hidden=false; btn.textContent='Earlier news';   /* in flow while measuring */
       if(!open){
         if(mq.matches) n=Math.min(total,STACKED);
@@ -199,6 +206,39 @@
     if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);   /* web fonts change line heights */
     window.addEventListener('load',fit);
     fit();
+  }
+  /* ---------- SWIPE ROWS (home, phones) ----------
+     At 640px and below, [data-mm-carousel] rows scroll sideways with CSS
+     scroll-snap and work without this script. This adds the "2 / 15" readout
+     and makes a row keyboard-scrollable only while it actually scrolls. */
+  function setupCarousels(){
+    var tracks=[].slice.call(document.querySelectorAll('[data-mm-carousel]')); if(!tracks.length) return;
+    var phone=window.matchMedia('(max-width:640px)');
+    tracks.forEach(function(track){
+      var timer=0, count=document.createElement('div');
+      count.className='mm-car-count'; count.setAttribute('aria-hidden','true');
+      track.insertAdjacentElement('afterend',count);
+      function update(){
+        var s=[].slice.call(track.children).filter(function(el){return !el.hidden;}), n=s.length, cur=0, best=Infinity, i, d;
+        var edge=track.getBoundingClientRect().left+(parseFloat(getComputedStyle(track).paddingLeft)||0);
+        if(track.scrollLeft>0 && track.scrollLeft+track.clientWidth>=track.scrollWidth-2) cur=n-1;   /* last slide cannot reach the left edge */
+        else for(i=0;i<n;i++){ d=Math.abs(s[i].getBoundingClientRect().left-edge); if(d<best){ best=d; cur=i; } }
+        count.textContent=n?(cur+1)+' / '+n:'';
+      }
+      function later(ms){ clearTimeout(timer); timer=setTimeout(update,ms); }
+      function mode(){
+        if(phone.matches){
+          track.setAttribute('role','region'); track.setAttribute('aria-label',track.getAttribute('data-mm-carousel')); track.setAttribute('tabindex','0');
+        }else{
+          track.removeAttribute('role'); track.removeAttribute('aria-label'); track.removeAttribute('tabindex'); track.scrollLeft=0;
+        }
+        update();
+      }
+      track.addEventListener('scroll',function(){ later(60); },{passive:true});
+      window.addEventListener('resize',function(){ later(160); });   /* after the news refit has run */
+      if(phone.addEventListener) phone.addEventListener('change',mode); else phone.addListener(mode);
+      mode();
+    });
   }
   /* ---------- FIGURE LIGHTBOX (studio) ---------- */
   var lbOv=null,lbLast=null;
@@ -300,6 +340,6 @@
       card.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); lbOpen(card); } });
     });
   }
-  function init(){build();wire();setupNav();setupNews();lbWire();}
+  function init(){build();wire();setupNav();setupNews();setupCarousels();lbWire();}
   if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);
 })();
