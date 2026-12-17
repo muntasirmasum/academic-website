@@ -37,18 +37,16 @@
   <nav class="mm-nav"><div class="mm-nav-inner">
     <a class="mm-brand" href="index.html">Muntasir Masum</a>
     <div class="mm-links">
-      <a class="mm-link" href="index.html">Home</a>
-      <a class="mm-link active" href="about.html">About</a>
+      <a class="mm-link active" href="about.html" aria-current="page">About</a>
       <a class="mm-link" href="research.html">Research</a>
       <a class="mm-link" href="publications.html">Publications</a>
       <a class="mm-link" href="dispatches.html">Dispatches</a>
       <a class="mm-link" href="teaching.html">Teaching</a>
       <a class="mm-link" href="studio.html">Studio</a>
-      <a class="mm-ai" href="https://mmuntasir.substack.com/" target="_blank" rel="noopener">Alcohol Intelligence&#8201;&#8599;</a>
     </div>
     <div class="mm-nav-tools">
-      <button class="mm-iconbtn" data-mm-search aria-label="Search" title="Search · ⌘K or /"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="20.5" y1="20.5" x2="16.5" y2="16.5"></line></svg></button>
-      <button class="mm-iconbtn" data-mm-dark aria-label="Toggle dark mode" title="Toggle dark mode" style="font-size:16px">&#9680;</button>
+      <button class="mm-iconbtn" type="button" data-mm-search aria-label="Search" title="Search · ⌘K or /"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20.5" y1="20.5" x2="16.5" y2="16.5"></line></svg></button>
+      <button class="mm-iconbtn" type="button" data-mm-dark aria-label="Toggle dark mode" aria-pressed="false" title="Toggle dark mode"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.7 6.7 0 0 0 9.8 9.8z"></path></svg></button>
       <a class="mm-cv" href="cv.pdf" target="_blank" rel="noopener">CV&#8201;&#8599;</a>
     </div>
   </div></nav>
@@ -61,13 +59,14 @@
     <p class="mm-prose" style="margin:14px 0 0">To date I have 11 peer-reviewed publications, 3 grants as principal investigator, and 8 students mentored.</p>
 
     <h2 class="mm-seclabel">Research interests</h2>
+    <p class="mm-tag-hint">Select a topic to browse related papers, courses, and tools across the site.</p>
     <div class="mm-tags mm-about-tags">
-      <span class="mm-tag" data-mm-topic="alcohol" title="Browse related work">Alcohol epidemiology</span>
-      <span class="mm-tag" data-mm-topic="sdoh" title="Browse related work">Social determinants of health</span>
-      <span class="mm-tag" data-mm-topic="ml" title="Browse related work">Machine learning</span>
-      <span class="mm-tag" data-mm-topic="longitudinal" title="Browse related work">Longitudinal &amp; survival data</span>
-      <span class="mm-tag" data-mm-topic="chronic" title="Browse related work">Chronic health outcomes</span>
-      <span class="mm-tag" data-mm-topic="reproducible" title="Browse related work">Reproducible research</span>
+      <button type="button" class="mm-tag" data-mm-topic="alcohol">Alcohol epidemiology</button>
+      <button type="button" class="mm-tag" data-mm-topic="sdoh">Social determinants of health</button>
+      <button type="button" class="mm-tag" data-mm-topic="ml">Machine learning</button>
+      <button type="button" class="mm-tag" data-mm-topic="longitudinal">Longitudinal &amp; survival data</button>
+      <button type="button" class="mm-tag" data-mm-topic="chronic">Chronic health outcomes</button>
+      <button type="button" class="mm-tag" data-mm-topic="reproducible">Reproducible research</button>
     </div>
 
     <h2 class="mm-seclabel tight">Appointments</h2>
@@ -97,7 +96,7 @@
     <div style="font:400 12.5px/1.6 'IBM Plex Sans',system-ui,sans-serif;color:var(--muted2);margin-top:8px">Albany NY · University Park PA · San Antonio TX · Hamilton ON · Dhaka BD · New York NY · Brooklyn NY · Ann Arbor MI · Ithaca NY · Las Vegas NV · Bilbao ES · Barcelona ES</div>
 
     <h2 class="mm-seclabel tight">Contact</h2>
-    <p class="mm-prose" style="font-size:15px;margin:0">Department of Epidemiology &amp; Biostatistics · Pine Bush 255, 1400 Washington Ave., Albany, NY 12222 · <a href="mailto:mmasum@albany.edu">mmasum@albany.edu</a> · <a href="https://www.albany.edu/cihs/faculty/muntasir-masum" target="_blank" rel="noopener">Faculty profile</a></p>
+    <p class="mm-prose" style="font-size:15px;margin:0">Department of Epidemiology &amp; Biostatistics · Pine Bush 255, 1400 Washington Ave., Albany, NY 12222 · <a href="mailto:mmasum@albany.edu">mmasum@albany.edu</a> · <a href="https://www.albany.edu/cihs/faculty/muntasir-masum" target="_blank" rel="noopener">Faculty profile&#8201;&#8599;</a></p>
   </main>
 
   <!-- ===================== CTA + FOOTER ===================== -->
@@ -119,8 +118,9 @@
         <div class="mm-foot-h">Explore</div>
         <div class="mm-foot-links">
           <a href="index.html">Home</a>
-          <a href="publications.html">Publications</a>
+          <a href="about.html">About</a>
           <a href="research.html">Research</a>
+          <a href="publications.html">Publications</a>
           <a href="dispatches.html">Dispatches</a>
           <a href="teaching.html">Teaching</a>
           <a href="studio.html">Studio</a>
@@ -129,6 +129,7 @@
       <div>
         <div class="mm-foot-h">Elsewhere</div>
         <div class="mm-foot-links">
+          <a href="https://mmuntasir.substack.com/" target="_blank" rel="noopener">Alcohol Intelligence</a>
           <a href="https://scholar.google.com/citations?user=3afD5JMAAAAJ&amp;hl=en&amp;inst=12410752515029022684" target="_blank" rel="noopener">Google Scholar</a>
           <a href="https://orcid.org/0000-0002-4210-2844" target="_blank" rel="noopener">ORCID</a>
           <a href="https://github.com/muntasirmasum" target="_blank" rel="noopener">GitHub</a>
@@ -139,7 +140,7 @@
         </div>
       </div>
     </div>
-    <div class="mm-foot-bottom"><div class="mm-foot-bottom-inner">&#169; 2026 Muntasir Masum &#183; Updated November 2026 &#183; <details class="mm-colophon"><summary>Colophon</summary><span class="mm-colophon-body">A plain static site, hand-editable HTML, CSS, and a little JavaScript, with no build step. Set in Newsreader and IBM Plex Sans. Versioned on GitHub, deployed on Vercel.</span></details></div></div>
+    <div class="mm-foot-bottom"><div class="mm-foot-bottom-inner">&#169; 2026 Muntasir Masum &#183; Updated December 2026 &#183; <details class="mm-colophon"><summary>Colophon</summary><span class="mm-colophon-body">A plain static site, hand-editable HTML, CSS, and a little JavaScript, with no build step. Set in Newsreader and IBM Plex Sans. Versioned on GitHub, deployed on Vercel.</span></details></div></div>
   </footer>
 
 </div>
@@ -169,7 +170,13 @@
       { name:'Tim Riffe', role:'Co-author', lat:43.3300, lon:-2.9900, detail:'Univ. of the Basque Country · COVerAGE-DB' },
       { name:'Enrique Acosta', role:'Co-author', lat:41.5010, lon:2.1090, detail:"Centre d'Estudis Demogràfics · COVerAGE-DB" }
     ];
-    var map = new maplibregl.Map({ container: el, style:'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json', center:[-40,30], zoom:1.3 });
+    var styleFor = function(dark){
+      return dark
+        ? 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json'
+        : 'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json';
+    };
+    var isDark = document.documentElement.classList.contains('quarto-dark');
+    var map = new maplibregl.Map({ container: el, style: styleFor(isDark), center:[-40,30], zoom:1.3 });
     map.addControl(new maplibregl.NavigationControl({ showCompass:false }), 'top-right');
     map.on('load', function(){
       var b = new maplibregl.LngLatBounds();
@@ -183,6 +190,12 @@
         b.extend([p.lon, p.lat]);
       });
       map.fitBounds(b, { padding:50, maxZoom:5, duration:0 });
+    });
+    window.addEventListener('mm-theme-change', function(e){
+      var nextDark = !!(e.detail && e.detail.dark);
+      if(nextDark === isDark) return;
+      isDark = nextDark;
+      map.setStyle(styleFor(isDark));
     });
   }
   if(document.readyState!=='loading') initMap(); else document.addEventListener('DOMContentLoaded', initMap);

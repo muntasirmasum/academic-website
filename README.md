@@ -45,13 +45,13 @@ DEPLOY.md            Hosting steps (Vercel / GitHub Pages)
   comments marked `PARKED`, with a note on how to restore them.
 - Home-page news: add the new item at the top of the `data-mm-news` list in
   `index.html` and leave the rest alone. `site.js` shows only what fits beside
-  the publication cards (the newest four on tablets) and tucks the rest behind an
-  "Earlier news" button, so the list never needs pruning.
+  the publication cards (the newest four on tablets and phones) and tucks the
+  rest behind an "Earlier news" button, so the list never needs pruning.
 - On phones (640px and below) the home page swaps the three section cards for a
   row of link tiles (`.mm-quicklinks`, keep its three links in step with the
-  cards), and Selected publications and News become swipe rows that hold every
-  item. The rows are plain CSS scroll-snap on the same markup; nothing to edit
-  twice.
+  cards), and Selected publications becomes a swipe row (plain CSS scroll-snap
+  on the same markup; nothing to edit twice). News stays vertical with the
+  "Earlier news" toggle.
 
 ## Link-preview image
 

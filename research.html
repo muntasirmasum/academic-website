@@ -27,7 +27,8 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
 <link href="site.css" rel="stylesheet">
 <style>
-  #bodymap{ --bm-surface:var(--surface); --bm-ink:var(--ink); --bm-muted:var(--muted2); --bm-body:var(--body); --bm-border:var(--border); --bm-tint:var(--accent-tint); }
+  #bodymap{ --bm-surface:var(--surface); --bm-ink:var(--ink); --bm-muted:var(--muted2); --bm-body:var(--body); --bm-border:var(--border); --bm-tint:var(--accent-tint); --bm-brain:#46166b; --bm-heart:#7a4fb0; }
+  .quarto-dark #bodymap{ --bm-brain:#cbb1e8; --bm-heart:#8f62c7; }
 </style>
 </head>
 <body>
@@ -38,18 +39,16 @@
   <nav class="mm-nav"><div class="mm-nav-inner">
     <a class="mm-brand" href="index.html">Muntasir Masum</a>
     <div class="mm-links">
-      <a class="mm-link" href="index.html">Home</a>
       <a class="mm-link" href="about.html">About</a>
-      <a class="mm-link active" href="research.html">Research</a>
+      <a class="mm-link active" href="research.html" aria-current="page">Research</a>
       <a class="mm-link" href="publications.html">Publications</a>
       <a class="mm-link" href="dispatches.html">Dispatches</a>
       <a class="mm-link" href="teaching.html">Teaching</a>
       <a class="mm-link" href="studio.html">Studio</a>
-      <a class="mm-ai" href="https://mmuntasir.substack.com/" target="_blank" rel="noopener">Alcohol Intelligence&#8201;&#8599;</a>
     </div>
     <div class="mm-nav-tools">
-      <button class="mm-iconbtn" data-mm-search aria-label="Search" title="Search · ⌘K or /"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="20.5" y1="20.5" x2="16.5" y2="16.5"></line></svg></button>
-      <button class="mm-iconbtn" data-mm-dark aria-label="Toggle dark mode" title="Toggle dark mode" style="font-size:16px">&#9680;</button>
+      <button class="mm-iconbtn" type="button" data-mm-search aria-label="Search" title="Search · ⌘K or /"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20.5" y1="20.5" x2="16.5" y2="16.5"></line></svg></button>
+      <button class="mm-iconbtn" type="button" data-mm-dark aria-label="Toggle dark mode" aria-pressed="false" title="Toggle dark mode"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.7 6.7 0 0 0 9.8 9.8z"></path></svg></button>
       <a class="mm-cv" href="cv.pdf" target="_blank" rel="noopener">CV&#8201;&#8599;</a>
     </div>
   </div></nav>
@@ -70,32 +69,32 @@
     <div id="bodymap" style="margin:0 0 8px">
       <div class="mm-bm-drivers">
         <span class="mm-bm-driver-label">Drivers I study</span>
-        <span class="mm-bm-chip" data-drv="alcohol">Alcohol &amp; binge drinking</span>
-        <span class="mm-bm-chip" data-drv="sdoh">Neighborhood / SDOH</span>
-        <span class="mm-bm-chip" data-drv="redlining">Historical redlining</span>
-        <span class="mm-bm-chip" data-drv="smoking">Smoking</span>
+        <button type="button" class="mm-bm-chip" data-drv="alcohol" aria-pressed="false">Alcohol &amp; binge drinking</button>
+        <button type="button" class="mm-bm-chip" data-drv="sdoh" aria-pressed="false">Neighborhood / SDOH</button>
+        <button type="button" class="mm-bm-chip" data-drv="redlining" aria-pressed="false">Historical redlining</button>
+        <button type="button" class="mm-bm-chip" data-drv="smoking" aria-pressed="false">Smoking</button>
       </div>
       <div id="bm-driver-info" class="mm-bm-info"></div>
       <div class="mm-bm-grid">
         <div id="bm-figure" class="mm-bm-figure">
-          <img src="bodymap-figure.png" alt="Human body map of the health outcomes I study" style="width:100%;height:100%;object-fit:contain;border-radius:10px;display:block">
+          <img src="bodymap-figure.png" alt="Human body map of the health outcomes I study">
         </div>
         <div id="bm-list"></div>
       </div>
       <div class="mm-bm-legend">
-        <span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#46166b;margin-right:5px;vertical-align:middle"></span>Published / active &nbsp;&nbsp;
-        <span style="display:inline-block;width:9px;height:9px;border-radius:50%;border:1.5px dashed #9aa4ae;margin-right:5px;vertical-align:middle"></span>Planned
+        <span><i class="mm-bm-swatch"></i>Published / active</span>
+        <span><i class="mm-bm-swatch planned"></i>Planned</span>
       </div>
     </div>
 
-    <h2 class="mm-seclabel">Themes</h2>
+    <h2 class="mm-seclabel" id="themes">Themes</h2>
     <div class="mm-themes">
       <div class="mm-theme"><h3>Alcohol epidemiology across the life course</h3><p>Drinking trajectories from adolescence into midlife and their links to hypertension, cardiovascular risk, and mortality, using NHIS, BRFSS, Add Health, and the Millennium Cohort Study.</p></div>
       <div class="mm-theme"><h3>Social determinants &amp; place</h3><p>How neighborhood cohesion, length of residence, and historical redlining pattern health and health behaviors, and how those patterns differ by race, ethnicity, and sex. <a class="mm-doi" href="https://www.albany.edu/cihs/news/2026-how-do-neighborhoods-impact-our-health-muntasir-masums-research-explains" target="_blank" rel="noopener">Read the CIHS News feature&#8201;&#8599;</a></p></div>
       <div class="mm-theme"><h3>Machine learning for population health</h3><p>Predictive models for cognition and cardiovascular risk in early midlife, and reproducible, open pipelines for harmonizing large public-health surveys.</p></div>
     </div>
 
-    <h2 class="mm-seclabel tight">Current funding</h2>
+    <h2 class="mm-seclabel tight" id="funding">Current funding</h2>
     <div class="mm-rows">
       <div class="mm-row"><span class="mm-row-main"><strong>Minerva Center Innovation Funding for Undergraduate Research</strong> <span class="det">PI, $4,800. Four decades of health behavior in the United States: undergraduate research with open CDC survey data.</span></span><span class="mm-row-date">2027</span></div>
       <div class="mm-row"><span class="mm-row-main"><strong>AI &amp; Society Research Center Workshop Grant</strong> <span class="det">PI, $10,000. Expert workshop on when AI must defer to a person in harmonizing four decades of U.S. health survey data.</span></span><span class="mm-row-date">2026–27</span></div>
@@ -128,8 +127,9 @@
         <div class="mm-foot-h">Explore</div>
         <div class="mm-foot-links">
           <a href="index.html">Home</a>
-          <a href="publications.html">Publications</a>
+          <a href="about.html">About</a>
           <a href="research.html">Research</a>
+          <a href="publications.html">Publications</a>
           <a href="dispatches.html">Dispatches</a>
           <a href="teaching.html">Teaching</a>
           <a href="studio.html">Studio</a>
@@ -138,6 +138,7 @@
       <div>
         <div class="mm-foot-h">Elsewhere</div>
         <div class="mm-foot-links">
+          <a href="https://mmuntasir.substack.com/" target="_blank" rel="noopener">Alcohol Intelligence</a>
           <a href="https://scholar.google.com/citations?user=3afD5JMAAAAJ&amp;hl=en&amp;inst=12410752515029022684" target="_blank" rel="noopener">Google Scholar</a>
           <a href="https://orcid.org/0000-0002-4210-2844" target="_blank" rel="noopener">ORCID</a>
           <a href="https://github.com/muntasirmasum" target="_blank" rel="noopener">GitHub</a>
@@ -148,30 +149,20 @@
         </div>
       </div>
     </div>
-    <div class="mm-foot-bottom"><div class="mm-foot-bottom-inner">&#169; 2026 Muntasir Masum &#183; Updated November 2026 &#183; <details class="mm-colophon"><summary>Colophon</summary><span class="mm-colophon-body">A plain static site, hand-editable HTML, CSS, and a little JavaScript, with no build step. Set in Newsreader and IBM Plex Sans. Versioned on GitHub, deployed on Vercel.</span></details></div></div>
+    <div class="mm-foot-bottom"><div class="mm-foot-bottom-inner">&#169; 2026 Muntasir Masum &#183; Updated December 2026 &#183; <details class="mm-colophon"><summary>Colophon</summary><span class="mm-colophon-body">A plain static site, hand-editable HTML, CSS, and a little JavaScript, with no build step. Set in Newsreader and IBM Plex Sans. Versioned on GitHub, deployed on Vercel.</span></details></div></div>
   </footer>
 
 </div>
-<template id="__bundler_thumbnail" data-bg-color="#46166b">
-  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
-    <rect width="1200" height="800" fill="#46166b"/>
-    <circle cx="600" cy="210" r="26" fill="#cbb1e8"/>
-    <circle cx="600" cy="320" r="26" fill="#7a4fb0"/>
-    <circle cx="600" cy="410" r="26" fill="#2a9d8f"/>
-    <circle cx="600" cy="510" r="26" fill="#c2a23a"/>
-    <text x="600" y="640" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="64" font-weight="700" fill="#ffffff">Research</text>
-  </svg>
-</template>
 <script src="site.js"></script>
 <script>
 /* Interactive body map — drivers + outcomes I study (self-contained). */
 (function(){
   var R=[
-    {key:'brain',label:'Brain & mind',color:'#46166b',x:51,y:8,planned:false,papers:[
+    {key:'brain',label:'Brain & mind',color:'var(--bm-brain)',x:51,y:8,planned:false,papers:[
       ['Predictive modeling of cognitive function (ML)','Computer Methods & Programs in Biomedicine · Under review'],
       ['Binge drinking & frequent mental distress by race and ethnicity','J. Racial & Ethnic Health Disparities · Under review'],
       ['Life\u2019s Essential 8 & cardiovascular health in stroke survivors','Topics in Stroke Rehabilitation · Submitted']]},
-    {key:'heart',label:'Heart & vessels',color:'#7a4fb0',x:51,y:33,planned:false,papers:[
+    {key:'heart',label:'Heart & vessels',color:'var(--bm-heart)',x:51,y:33,planned:false,papers:[
       ['Alcohol & binge drinking frequency and hypertension','Am. J. Preventive Medicine · 2024','https://doi.org/10.1016/j.amepre.2024.05.008'],
       ['Abstainer heterogeneity & the alcohol\u2013CVD mortality J-curve','Addiction · Revise & resubmit'],
       ['ML prediction of early-midlife cardiovascular risk','SUNY AI Platform Award · Grant (PI)']]},
@@ -179,43 +170,49 @@
       ['\u201CThe Weight of Place\u201D: obesity trajectories into midlife','Annals of Epidemiology · 2026','https://doi.org/10.1016/j.annepidem.2026.110246'],
       ['Combined alcohol use & weight status effects on mortality','Drug & Alcohol Dependence · 2022','https://doi.org/10.1016/j.drugalcdep.2021.109206'],
       ['Diminished returns of neighborhood cohesion for self-rated health','J. Racial & Ethnic Health Disparities · 2026','https://doi.org/10.1007/s40615-026-03155-z']]},
-    {key:'legs',label:'Midlife function',color:'#c2a23a',x:50,y:68,planned:false,papers:[
+    {key:'legs',label:'Midlife function',color:'var(--gold)',x:50,y:68,planned:false,papers:[
       ['Boomer\u2013Gen X gap in midlife functional limitations','Demographic Research · Under review']]},
-    {key:'planned',label:'Whole-body (planned)',color:'#9aa4ae',x:59,y:41,planned:true,papers:[]}
+    {key:'planned',label:'Whole-body (planned)',color:'var(--muted2)',x:59,y:41,planned:true,papers:[]}
   ];
-  var active=null;
+  var pinned=null, hovered=null;
   var fig=document.getElementById('bm-figure'), list=document.getElementById('bm-list');
   function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML;}
-  function setActive(k){ if(active!==k){ active=k; render(); } }
+  function current(){ return pinned || hovered; }
+  function togglePin(k){ pinned=(pinned===k?null:k); hovered=null; render(); }
+  function preview(k){ if(pinned) return; if(hovered!==k){ hovered=k; render(); } }
   function render(){
-    fig.querySelectorAll('.bm-dot').forEach(function(n){n.remove();});
+    var active=current();
+    fig.querySelectorAll('.mm-bm-dot').forEach(function(n){n.remove();});
     R.forEach(function(r){
-      var on=r.key===active, sz=on?14:10;
-      var d=document.createElement('div'); d.className='bm-dot';
-      d.setAttribute('role','button'); d.setAttribute('tabindex','0'); d.setAttribute('aria-label',r.label);
-      d.style.cssText='position:absolute;left:'+r.x+'%;top:'+r.y+'%;transform:translate(-50%,-50%);width:'+sz+'px;height:'+sz+'px;border-radius:50%;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:width .12s ease,height .12s ease;background:'+(r.planned?'transparent':r.color)+';border:'+(r.planned?'2px dashed '+r.color:'2px solid #fff')+(on?';outline:3px solid rgba(0,0,0,.12)':'');
-      d.onmouseenter=function(){setActive(r.key);};
-      d.onmouseleave=function(){setActive(null);};
-      d.onfocus=function(){setActive(r.key);};
-      d.onblur=function(){setActive(null);};
-      d.onclick=function(){setActive(r.key);};
-      d.onkeydown=function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); setActive(r.key); } };
+      var on=r.key===active, sz=on?15:11;
+      var d=document.createElement('button');
+      d.type='button'; d.className='mm-bm-dot';
+      d.setAttribute('aria-label',r.label);
+      d.setAttribute('aria-pressed',pinned===r.key?'true':'false');
+      d.style.cssText='left:'+r.x+'%;top:'+r.y+'%;width:'+sz+'px;height:'+sz+'px;background:'+(r.planned?'transparent':r.color)+';border:'+(r.planned?'2px dashed '+r.color:'2px solid var(--surface)')+(on?';box-shadow:0 0 0 4px var(--accent-tint), 0 1px 4px rgba(0,0,0,.35)':'');
+      d.onmouseenter=function(){preview(r.key);};
+      d.onmouseleave=function(){preview(null);};
+      d.onclick=function(){togglePin(r.key);};
       fig.appendChild(d);
     });
     list.innerHTML='';
     R.forEach(function(r){
       var on=r.key===active;
       var row=document.createElement('div');
-      row.style.cssText='cursor:pointer;border:1px solid '+(on?r.color:'var(--bm-border)')+';border-left:4px solid '+r.color+';border-radius:10px;padding:11px 14px;margin-bottom:8px;background:'+(on?'var(--bm-tint)':'var(--bm-surface)');
-      var h='<div style="display:flex;align-items:center;font-weight:600;font-size:.95rem;font-family:\'IBM Plex Sans\',system-ui,sans-serif;color:var(--bm-ink)"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:'+(r.planned?'transparent':r.color)+(r.planned?';border:1.5px dashed '+r.color:'')+'"></span>'+esc(r.label)+'</div>';
+      row.className='mm-bm-row'+(on?' is-open':'');
+      row.style.borderLeftColor=r.color;
+      if(on) row.style.borderColor=r.color;
+      var count=r.planned?'Planned':(r.papers.length+' '+(r.papers.length===1?'item':'items'));
+      var h='<button type="button" class="mm-bm-row-btn" aria-expanded="'+(on?'true':'false')+'"><span class="mm-bm-row-label"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;flex:none;background:'+(r.planned?'transparent':r.color)+(r.planned?';border:1.5px dashed '+r.color:'')+'"></span>'+esc(r.label)+'</span><span class="mm-bm-row-meta">'+count+'</span></button>';
       var b='';
       if(on){
-        b='<div style="margin-top:9px;display:flex;flex-direction:column;gap:9px;font-family:\'IBM Plex Sans\',system-ui,sans-serif">';
+        b='<div class="mm-bm-row-body">';
         if(r.planned){b+='<div style="font-size:.85rem;line-height:1.5;color:var(--bm-body)">A future direction: extending alcohol\u2019s reach to more organ systems (liver, kidney, immune, and beyond) as the work grows.</div>';}
-        r.papers.forEach(function(p){var t=p[2]?'<a href="'+p[2]+'" target="_blank" rel="noopener" style="color:var(--accent-text);text-decoration:none;border-bottom:1px solid var(--accent-underline)">'+esc(p[0])+'</a>':esc(p[0]);b+='<div><div style="font-weight:500;font-size:.82rem;line-height:1.4;color:var(--bm-ink)">'+t+'</div><div style="font-size:.76rem;color:var(--bm-muted);margin-top:2px">'+esc(p[1])+'</div></div>';});
+        r.papers.forEach(function(p){var t=p[2]?'<a href="'+p[2]+'" target="_blank" rel="noopener" class="mm-doi">'+esc(p[0])+'&#8201;&#8599;</a>':esc(p[0]);b+='<div><div style="font-weight:500;font-size:.84rem;line-height:1.4;color:var(--bm-ink)">'+t+'</div><div style="font-size:.77rem;color:var(--bm-muted);margin-top:2px">'+esc(p[1])+'</div></div>';});
         b+='</div>';
       }
-      row.innerHTML=h+b; row.onclick=function(){setActive(r.key);};
+      row.innerHTML=h+b;
+      row.querySelector('.mm-bm-row-btn').addEventListener('click',function(){togglePin(r.key);});
       list.appendChild(row);
     });
   }
@@ -229,7 +226,7 @@
   function renderDriver(key){
     var x=DRV[key]; if(!x||!dInfo)return;
     var h='<div style="font-size:14px;line-height:1.55;color:var(--bm-body)">'+esc(x.d)+'</div><div style="margin-top:10px;display:flex;flex-direction:column;gap:8px">';
-    x.p.forEach(function(p){var t=p[2]?'<a href="'+p[2]+'" target="_blank" rel="noopener" style="color:var(--accent-text);text-decoration:none;border-bottom:1px solid var(--accent-underline)">'+esc(p[0])+'</a>':esc(p[0]);h+='<div><div style="font-weight:500;font-size:13px;line-height:1.4;color:var(--bm-ink)">'+t+'</div><div style="font-size:12px;color:var(--bm-muted);margin-top:2px">'+esc(p[1])+'</div></div>';});
+    x.p.forEach(function(p){var t=p[2]?'<a href="'+p[2]+'" target="_blank" rel="noopener" class="mm-doi">'+esc(p[0])+'&#8201;&#8599;</a>':esc(p[0]);h+='<div><div style="font-weight:500;font-size:13px;line-height:1.4;color:var(--bm-ink)">'+t+'</div><div style="font-size:12px;color:var(--bm-muted);margin-top:2px">'+esc(p[1])+'</div></div>';});
     dInfo.innerHTML=h+'</div>';
     dInfo.style.display='block';
   }
@@ -237,9 +234,9 @@
     var chips=document.querySelectorAll('#bodymap [data-drv]');
     chips.forEach(function(c){c.addEventListener('click',function(){
       var on=c.classList.contains('on');
-      chips.forEach(function(x){x.classList.remove('on');});
+      chips.forEach(function(x){x.classList.remove('on'); x.setAttribute('aria-pressed','false');});
       if(on){dInfo.style.display='none';dInfo.innerHTML='';}
-      else{c.classList.add('on');renderDriver(c.getAttribute('data-drv'));}
+      else{c.classList.add('on');c.setAttribute('aria-pressed','true');renderDriver(c.getAttribute('data-drv'));}
     });});
   }
   render();

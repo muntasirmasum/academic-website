@@ -11,15 +11,26 @@
      as the inline script in each page's <head>, which runs before first paint). */
   var root = document.documentElement;
   var sysDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  var ICON_SUN = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2.5" x2="12" y2="5"></line><line x1="12" y1="19" x2="12" y2="21.5"></line><line x1="4.9" y1="4.9" x2="6.7" y2="6.7"></line><line x1="17.3" y1="17.3" x2="19.1" y2="19.1"></line><line x1="2.5" y1="12" x2="5" y2="12"></line><line x1="19" y1="12" x2="21.5" y2="12"></line><line x1="4.9" y1="19.1" x2="6.7" y2="17.3"></line><line x1="17.3" y1="6.7" x2="19.1" y2="4.9"></line></svg>';
+  var ICON_MOON = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.7 6.7 0 0 0 9.8 9.8z"></path></svg>';
   function storedTheme(){ try{ return localStorage.getItem('mm-theme'); }catch(e){ return null; } }
-  function syncThemeColor(){
+  function syncThemeUI(){
+    var dark = root.classList.contains('quarto-dark');
     var m=document.querySelector('meta[name="theme-color"]');
-    if(m) m.setAttribute('content', root.classList.contains('quarto-dark') ? '#141118' : '#fcfbfd');
+    if(m) m.setAttribute('content', dark ? '#141118' : '#fcfbfd');
+    document.querySelectorAll('[data-mm-dark]').forEach(function(btn){
+      btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+      var lbl = dark ? 'Switch to light mode' : 'Switch to dark mode';
+      btn.setAttribute('aria-label', lbl);
+      btn.setAttribute('title', lbl);
+      btn.innerHTML = dark ? ICON_SUN : ICON_MOON;
+    });
+    try{ window.dispatchEvent(new CustomEvent('mm-theme-change', { detail: { dark: dark } })); }catch(e){}
   }
   function applyStored(){
     var t=storedTheme();
     root.classList.toggle('quarto-dark', t==='dark' || (!t && !!sysDark && sysDark.matches));
-    syncThemeColor();
+    syncThemeUI();
   }
   applyStored();
   if(sysDark){
@@ -29,61 +40,61 @@
   function toggleDark(){
     var dark = root.classList.toggle('quarto-dark');
     try{ localStorage.setItem('mm-theme', dark ? 'dark' : 'light'); }catch(e){}
-    syncThemeColor();
+    syncThemeUI();
   }
 
   /* ---------------- SEARCH / TOPIC INDEX ---------------- */
   var IDX=[
-    {t:'Alcohol & binge drinking frequency and hypertension',s:'Publication',u:'publications.html',b:'American Journal of Preventive Medicine, 2024. Frequent and binge drinking tracked with higher hypertension prevalence nationwide.',k:['alcohol','chronic']},
-    {t:'Does staying put protect? Neighborhood cohesion & drinking',s:'Publication',u:'publications.html',b:'Alcohol and Alcoholism, 2026. Cohesion protects more against risky drinking the longer adults stay put.',k:['alcohol','sdoh']},
-    {t:'Predictive modeling of cognitive function with machine learning',s:'Publication',u:'publications.html',b:'Computer Methods and Programs in Biomedicine, under review. Benchmarks ML models for early-midlife cognition.',k:['ml','chronic']},
-    {t:'COVerAGE-DB: a global COVID-19 database',s:'Publication',u:'publications.html',b:'International Journal of Epidemiology, 2021. An open resource harmonizing COVID-19 cases and deaths.',k:['reproducible']},
-    {t:'Labor force status buffers alcohol mortality risk',s:'Publication',u:'publications.html',b:'Preventive Medicine, 2022. Employment buffered drinking-related mortality among U.S. women.',k:['alcohol','longitudinal','chronic']},
-    {t:'Combined alcohol use & weight status effects on mortality',s:'Publication',u:'publications.html',b:'Drug & Alcohol Dependence, 2022. NHIS linked mortality files, 2001-2015.',k:['alcohol','longitudinal','chronic']},
-    {t:'Historical redlining and binge drinking in early midlife',s:'Publication',u:'publications.html',b:'Journal of Urban Health, under review. Historical redlining, the present-day alcohol environment, and binge drinking.',k:['alcohol','sdoh']},
-    {t:'Abstainer heterogeneity & the alcohol-CVD mortality J-curve',s:'Publication',u:'publications.html',b:'Addiction, revise and resubmit. Early-midlife US adults and the alcohol J-curve.',k:['alcohol','longitudinal','chronic']},
-    {t:'Boomer-Gen X gap in midlife functional limitations',s:'Publication',u:'publications.html',b:'Demographic Research, under review. A race-stratified decomposition of midlife functional limitations.',k:['longitudinal','chronic']},
-    {t:'Racial and ethnic differences in binge drinking and frequent mental distress',s:'Publication',u:'publications.html',b:'Journal of Racial and Ethnic Health Disparities, under review. US adults, 2013 to 2023.',k:['alcohol','chronic']},
-    {t:'The Weight of Place: neighborhood disadvantage & obesity trajectories',s:'Publication',u:'publications.html',b:'Annals of Epidemiology, 2026. Adolescent neighborhood disadvantage and obesity trajectories into early midlife.',k:['sdoh','longitudinal','chronic']},
-    {t:'Stability of the immigrant mortality advantage across US birth cohorts',s:'Publication',u:'publications.html',b:'Population Research and Policy Review, revise and resubmit.',k:['longitudinal','sdoh']},
-    {t:'Hidden divergence: alcohol surveillance and rising cohort disparities',s:'Publication',u:'publications.html',b:'Journal of Studies on Alcohol and Drugs, under review. Aggregate surveillance masks rising disparities across US birth cohorts after the 1984 drinking-age act.',k:['alcohol','longitudinal']},
-    {t:'Life’s Essential 8 cardiovascular health in US stroke survivors',s:'Publication',u:'publications.html',b:'Topics in Stroke Rehabilitation, submitted. A latent profile analysis of NHANES 2011-2020.',k:['chronic']},
-    {t:'Diminished returns of neighborhood cohesion for self-rated health',s:'Publication',u:'publications.html',b:'Journal of Racial and Ethnic Health Disparities, 2026. Cohesion returns for self-rated health differ across racial and ethnic groups.',k:['sdoh']},
-    {t:'Who keeps drinking, and who stops',s:'Publication',u:'publications.html',b:'Addiction, under review. Decomposing the non-drinking reference group in estimates of alcohol-related harm.',k:['alcohol','chronic']},
-    {t:'Life’s Essential 8 vs the AHA PREVENT equations',s:'Publication',u:'publications.html',b:'European Journal of Preventive Cardiology, under review. Whether Life’s Essential 8 predicts mortality as well as PREVENT, and how age matters.',k:['chronic','longitudinal']},
-    {t:'Alcohol epidemiology across the life course',s:'Research',u:'research.html',b:'Drinking trajectories from adolescence into midlife and links to hypertension, CVD, and mortality.',k:['alcohol','longitudinal','chronic']},
-    {t:'Social determinants & place',s:'Research',u:'research.html',b:'How cohesion, length of residence, and redlining pattern health by race, ethnicity, and sex.',k:['sdoh']},
-    {t:'Machine learning for population health',s:'Research',u:'research.html',b:'Predictive models for cognition and CVD risk, and reproducible pipelines for survey harmonization.',k:['ml','reproducible']},
-    {t:'Minerva Center Innovation Funding for Undergraduate Research',s:'Funding',u:'research.html',b:'PI, $4,800, Spring 2027. Two undergraduate research assistants working with four decades of open CDC health survey data.',k:['reproducible']},
-    {t:'AI & Society Research Center Workshop Grant',s:'Funding',u:'research.html',b:'PI, $10,000, 2026-27. Expert workshop on when AI must defer to a person in harmonizing U.S. health survey data.',k:['ml','reproducible']},
-    {t:'AI Plus Institute Agentic AI Seed Grant',s:'Funding',u:'research.html',b:'PI, 2026. Agentic AI for harmonizing BRFSS data.',k:['ml','reproducible']},
-    {t:'SUNY AI Platform Award',s:'Funding',u:'research.html',b:'PI, $100,000, 2025-26. ML prediction of cardiovascular risk in early midlife.',k:['ml','chronic']},
-    {t:'AI & Society Research Fellowship',s:'Funding',u:'research.html',b:'Fellow, 2026-27. AI & Society Research Center, co-funded by the Institute for Social and Health Equity.',k:['ml','sdoh']},
-    {t:'Faculty Innovation Fellowship',s:'Funding',u:'research.html',b:'Fellow, 2026-27. AI & Society College, University at Albany.',k:['ml','reproducible']},
+    {t:'Alcohol & binge drinking frequency and hypertension',s:'Publication',u:'publications.html#peer-reviewed',b:'American Journal of Preventive Medicine, 2024. Frequent and binge drinking tracked with higher hypertension prevalence nationwide.',k:['alcohol','chronic']},
+    {t:'Does staying put protect? Neighborhood cohesion & drinking',s:'Publication',u:'publications.html#peer-reviewed',b:'Alcohol and Alcoholism, 2026. Cohesion protects more against risky drinking the longer adults stay put.',k:['alcohol','sdoh']},
+    {t:'Predictive modeling of cognitive function with machine learning',s:'Publication',u:'publications.html#under-review',b:'Computer Methods and Programs in Biomedicine, under review. Benchmarks ML models for early-midlife cognition.',k:['ml','chronic']},
+    {t:'COVerAGE-DB: a global COVID-19 database',s:'Publication',u:'publications.html#peer-reviewed',b:'International Journal of Epidemiology, 2021. An open resource harmonizing COVID-19 cases and deaths.',k:['reproducible']},
+    {t:'Labor force status buffers alcohol mortality risk',s:'Publication',u:'publications.html#peer-reviewed',b:'Preventive Medicine, 2022. Employment buffered drinking-related mortality among U.S. women.',k:['alcohol','longitudinal','chronic']},
+    {t:'Combined alcohol use & weight status effects on mortality',s:'Publication',u:'publications.html#peer-reviewed',b:'Drug & Alcohol Dependence, 2022. NHIS linked mortality files, 2001-2015.',k:['alcohol','longitudinal','chronic']},
+    {t:'Historical redlining and binge drinking in early midlife',s:'Publication',u:'publications.html#under-review',b:'Journal of Urban Health, under review. Historical redlining, the present-day alcohol environment, and binge drinking.',k:['alcohol','sdoh']},
+    {t:'Abstainer heterogeneity & the alcohol-CVD mortality J-curve',s:'Publication',u:'publications.html#under-review',b:'Addiction, revise and resubmit. Early-midlife US adults and the alcohol J-curve.',k:['alcohol','longitudinal','chronic']},
+    {t:'Boomer-Gen X gap in midlife functional limitations',s:'Publication',u:'publications.html#under-review',b:'Demographic Research, under review. A race-stratified decomposition of midlife functional limitations.',k:['longitudinal','chronic']},
+    {t:'Racial and ethnic differences in binge drinking and frequent mental distress',s:'Publication',u:'publications.html#under-review',b:'Journal of Racial and Ethnic Health Disparities, under review. US adults, 2013 to 2023.',k:['alcohol','chronic']},
+    {t:'The Weight of Place: neighborhood disadvantage & obesity trajectories',s:'Publication',u:'publications.html#peer-reviewed',b:'Annals of Epidemiology, 2026. Adolescent neighborhood disadvantage and obesity trajectories into early midlife.',k:['sdoh','longitudinal','chronic']},
+    {t:'Stability of the immigrant mortality advantage across US birth cohorts',s:'Publication',u:'publications.html#under-review',b:'Population Research and Policy Review, revise and resubmit.',k:['longitudinal','sdoh']},
+    {t:'Hidden divergence: alcohol surveillance and rising cohort disparities',s:'Publication',u:'publications.html#under-review',b:'Journal of Studies on Alcohol and Drugs, under review. Aggregate surveillance masks rising disparities across US birth cohorts after the 1984 drinking-age act.',k:['alcohol','longitudinal']},
+    {t:'Life’s Essential 8 cardiovascular health in US stroke survivors',s:'Publication',u:'publications.html#under-review',b:'Topics in Stroke Rehabilitation, submitted. A latent profile analysis of NHANES 2011-2020.',k:['chronic']},
+    {t:'Diminished returns of neighborhood cohesion for self-rated health',s:'Publication',u:'publications.html#peer-reviewed',b:'Journal of Racial and Ethnic Health Disparities, 2026. Cohesion returns for self-rated health differ across racial and ethnic groups.',k:['sdoh']},
+    {t:'Who keeps drinking, and who stops',s:'Publication',u:'publications.html#under-review',b:'Addiction, under review. Decomposing the non-drinking reference group in estimates of alcohol-related harm.',k:['alcohol','chronic']},
+    {t:'Life’s Essential 8 vs the AHA PREVENT equations',s:'Publication',u:'publications.html#under-review',b:'European Journal of Preventive Cardiology, under review. Whether Life’s Essential 8 predicts mortality as well as PREVENT, and how age matters.',k:['chronic','longitudinal']},
+    {t:'Alcohol epidemiology across the life course',s:'Research',u:'research.html#themes',b:'Drinking trajectories from adolescence into midlife and links to hypertension, CVD, and mortality.',k:['alcohol','longitudinal','chronic']},
+    {t:'Social determinants & place',s:'Research',u:'research.html#themes',b:'How cohesion, length of residence, and redlining pattern health by race, ethnicity, and sex.',k:['sdoh']},
+    {t:'Machine learning for population health',s:'Research',u:'research.html#themes',b:'Predictive models for cognition and CVD risk, and reproducible pipelines for survey harmonization.',k:['ml','reproducible']},
+    {t:'Minerva Center Innovation Funding for Undergraduate Research',s:'Funding',u:'research.html#funding',b:'PI, $4,800, Spring 2027. Two undergraduate research assistants working with four decades of open CDC health survey data.',k:['reproducible']},
+    {t:'AI & Society Research Center Workshop Grant',s:'Funding',u:'research.html#funding',b:'PI, $10,000, 2026-27. Expert workshop on when AI must defer to a person in harmonizing U.S. health survey data.',k:['ml','reproducible']},
+    {t:'AI Plus Institute Agentic AI Seed Grant',s:'Funding',u:'research.html#funding',b:'PI, 2026. Agentic AI for harmonizing BRFSS data.',k:['ml','reproducible']},
+    {t:'SUNY AI Platform Award',s:'Funding',u:'research.html#funding',b:'PI, $100,000, 2025-26. ML prediction of cardiovascular risk in early midlife.',k:['ml','chronic']},
+    {t:'AI & Society Research Fellowship',s:'Funding',u:'research.html#funding',b:'Fellow, 2026-27. AI & Society Research Center, co-funded by the Institute for Social and Health Equity.',k:['ml','sdoh']},
+    {t:'Faculty Innovation Fellowship',s:'Funding',u:'research.html#funding',b:'Fellow, 2026-27. AI & Society College, University at Albany.',k:['ml','reproducible']},
     /* SUMMARIES:START (generated by scripts/add_summary.py) */
-    {t:'Plain-language summary: Who benefits from a close-knit block?',s:'Summary',u:'publications.html',b:'One-page summary of the Journal of Racial and Ethnic Health Disparities paper on neighborhood cohesion, race and ethnicity, and self-rated health.',k:['sdoh']},
-    {t:'Plain-language summary: Does staying put protect?',s:'Summary',u:'publications.html',b:'One-page summary of the Alcohol and Alcoholism paper on neighborhood cohesion, length of residence, and drinking.',k:['alcohol','sdoh']},
-    {t:'Plain-language summary: The weight of place',s:'Summary',u:'publications.html',b:'One-page summary of the Annals of Epidemiology paper on neighborhood disadvantage and obesity trajectories.',k:['sdoh','chronic']},
+    {t:'Plain-language summary: Who benefits from a close-knit block?',s:'Summary',u:'publications.html#summaries',b:'One-page summary of the Journal of Racial and Ethnic Health Disparities paper on neighborhood cohesion, race and ethnicity, and self-rated health.',k:['sdoh']},
+    {t:'Plain-language summary: Does staying put protect?',s:'Summary',u:'publications.html#summaries',b:'One-page summary of the Alcohol and Alcoholism paper on neighborhood cohesion, length of residence, and drinking.',k:['alcohol','sdoh']},
+    {t:'Plain-language summary: The weight of place',s:'Summary',u:'publications.html#summaries',b:'One-page summary of the Annals of Epidemiology paper on neighborhood disadvantage and obesity trajectories.',k:['sdoh','chronic']},
     /* SUMMARIES:END */
-    {t:'BMI trajectories & neighborhood disadvantage',s:'Visualization',u:'studio.html',b:'Three BMI trajectories from age 16 to 38, and how neighborhood concentrated disadvantage shifts the odds of the steepest one. Annals of Epidemiology, 2026.',k:['sdoh','longitudinal','chronic']},
-    {t:'Alcohol & hypertension',s:'Visualization',u:'studio.html',b:'A four-panel figure of hypertension prevalence by drinking pattern (measured, diagnosed, undiagnosed, composite). Am. J. Prev. Med., 2024.',k:['alcohol','chronic']},
-    {t:'Cohesion × length of residence',s:'Visualization',u:'studio.html',b:'Predicted probability of heavy and binge drinking by neighborhood cohesion, across length of residence and sex. Alcohol & Alcoholism, 2026.',k:['alcohol','sdoh']},
-    {t:'Cohesion × race & ethnicity',s:'Visualization',u:'studio.html',b:'Predicted probability of poor self-rated health across the cohesion scale, by race and ethnicity, plus the matching forest plot. J. Racial & Ethnic Health Disparities, 2026.',k:['sdoh']},
-    {t:'brfssdata (R package)',s:'Tool',u:'studio.html',b:'Programmatic access to CDC BRFSS microdata, 1985-2024. Parquet-backed storage, DuckDB queries, and ready-made srvyr survey designs. Version 0.1.0 on CRAN.',k:['reproducible']},
-    {t:'Grant Radar',s:'Tool',u:'studio.html',b:'A weekly dashboard turning NIH funding notices into structured, searchable cards. R + Quarto.',k:['reproducible']},
-    {t:'Quarto + Typst CV template',s:'Tool',u:'studio.html',b:'A reproducible, data-driven academic CV. One render produces the PDF.',k:['reproducible']},
-    {t:'Course Waiver Evaluator',s:'Tool',u:'studio.html',b:'A local-first macOS, Windows, and web app that compares course syllabi for waiver and transfer-credit requests. Student files never leave the device.',k:['ml','reproducible']},
-    {t:'csv2brightspace',s:'Tool',u:'studio.html',b:'A browser tool converting a spreadsheet of quiz questions into a Brightspace (D2L) Question Library CSV, and repairing broken imports.',k:['reproducible']},
-    {t:'EduWork DataBridge',s:'Tool',u:'studio.html',b:'Contributor. Open-source reference for governed education and workforce data interoperability: validation, identity matching, lineage, and exports. FastAPI + React.',k:['reproducible']},
-    {t:'AI in Epidemiology (workshop)',s:'Talk',u:'dispatches.html',b:'A hands-on reveal.js workshop on AI tools in epidemiologic research and teaching.',k:['ml','reproducible']},
-    {t:'No Protective Effect of Moderate Drinking',s:'Talk',u:'dispatches.html',b:'Invited talk, 2025. Beyond Addiction Symposium, University at Albany.',k:['alcohol']},
-    {t:'EPI 553: Principles of Statistical Inference II',s:'Course',u:'teaching.html',b:'Graduate biostatistics: regression, ANOVA, logistic, Poisson, and survival models.',k:['longitudinal','reproducible']},
-    {t:'HSPH 459: Alcohol, Society & Health',s:'Course',u:'teaching.html',b:'An undergraduate course on alcohol, society, and health.',k:['alcohol']},
-    {t:'EPI 517: Alcohol Epidemiology',s:'Course',u:'teaching.html',b:'New in Spring 2027. Graduate alcohol epidemiology, taught as a shared-resource course with the undergraduate SPH 417: Alcohol, Society, and Health.',k:['alcohol']},
-    {t:'Publication-Ready Tables in R',s:'Tutorial',u:'teaching.html',b:'A practical guide to Table 1 and regression tables with gtsummary and flextable.',k:['reproducible']},
-    {t:'E3 Practices: Teaching Enhancement',s:'Manual',u:'teaching.html',b:'Eleven evidence-based teaching practices from the E3 fellowship, plus course design, with implementation notes for EPI 601.',k:[]},
-    {t:'Who Drinks America’s Alcohol?',s:'Writing',u:'dispatches.html',b:'October 2026, Alcohol Intelligence (Substack). Nearly half of US adults reported no past-month drinking in the 2024 NSDUH, and the heaviest tenth reported 71 percent of all drinks.',k:['alcohol']},
-    {t:'How do neighborhoods impact our health?',s:'Media',u:'dispatches.html',b:'CIHS News, University at Albany, November 2026. A feature on three 2026 neighborhood studies: cohesion and drinking, disadvantage and obesity, and cohesion and self-rated health across racial and ethnic groups.',k:['sdoh','alcohol']}
+    {t:'BMI trajectories & neighborhood disadvantage',s:'Visualization',u:'studio.html#visualizations',b:'Three BMI trajectories from age 16 to 38, and how neighborhood concentrated disadvantage shifts the odds of the steepest one. Annals of Epidemiology, 2026.',k:['sdoh','longitudinal','chronic']},
+    {t:'Alcohol & hypertension',s:'Visualization',u:'studio.html#visualizations',b:'A four-panel figure of hypertension prevalence by drinking pattern (measured, diagnosed, undiagnosed, composite). Am. J. Prev. Med., 2024.',k:['alcohol','chronic']},
+    {t:'Cohesion × length of residence',s:'Visualization',u:'studio.html#visualizations',b:'Predicted probability of heavy and binge drinking by neighborhood cohesion, across length of residence and sex. Alcohol & Alcoholism, 2026.',k:['alcohol','sdoh']},
+    {t:'Cohesion × race & ethnicity',s:'Visualization',u:'studio.html#visualizations',b:'Predicted probability of poor self-rated health across the cohesion scale, by race and ethnicity, plus the matching forest plot. J. Racial & Ethnic Health Disparities, 2026.',k:['sdoh']},
+    {t:'brfssdata (R package)',s:'Tool',u:'studio.html#tools',b:'Programmatic access to CDC BRFSS microdata, 1985-2024. Parquet-backed storage, DuckDB queries, and ready-made srvyr survey designs. Version 0.1.0 on CRAN.',k:['reproducible']},
+    {t:'Grant Radar',s:'Tool',u:'studio.html#tools',b:'A weekly dashboard turning NIH funding notices into structured, searchable cards. R + Quarto.',k:['reproducible']},
+    {t:'Quarto + Typst CV template',s:'Tool',u:'studio.html#tools',b:'A reproducible, data-driven academic CV. One render produces the PDF.',k:['reproducible']},
+    {t:'Course Waiver Evaluator',s:'Tool',u:'studio.html#tools',b:'A local-first macOS, Windows, and web app that compares course syllabi for waiver and transfer-credit requests. Student files never leave the device.',k:['ml','reproducible']},
+    {t:'csv2brightspace',s:'Tool',u:'studio.html#tools',b:'A browser tool converting a spreadsheet of quiz questions into a Brightspace (D2L) Question Library CSV, and repairing broken imports.',k:['reproducible']},
+    {t:'EduWork DataBridge',s:'Tool',u:'studio.html#tools',b:'Contributor. Open-source reference for governed education and workforce data interoperability: validation, identity matching, lineage, and exports. FastAPI + React.',k:['reproducible']},
+    {t:'AI in Epidemiology (workshop)',s:'Talk',u:'dispatches.html#talks',b:'A hands-on reveal.js workshop on AI tools in epidemiologic research and teaching.',k:['ml','reproducible']},
+    {t:'No Protective Effect of Moderate Drinking',s:'Talk',u:'dispatches.html#talks',b:'Invited talk, 2025. Beyond Addiction Symposium, University at Albany.',k:['alcohol']},
+    {t:'EPI 553: Principles of Statistical Inference II',s:'Course',u:'teaching.html#courses',b:'Graduate biostatistics: regression, ANOVA, logistic, Poisson, and survival models.',k:['longitudinal','reproducible']},
+    {t:'HSPH 459: Alcohol, Society & Health',s:'Course',u:'teaching.html#courses',b:'An undergraduate course on alcohol, society, and health.',k:['alcohol']},
+    {t:'EPI 517: Alcohol Epidemiology',s:'Course',u:'teaching.html#courses',b:'New in Spring 2027. Graduate alcohol epidemiology, taught as a shared-resource course with the undergraduate SPH 417: Alcohol, Society, and Health.',k:['alcohol']},
+    {t:'Publication-Ready Tables in R',s:'Tutorial',u:'teaching.html#materials',b:'A practical guide to Table 1 and regression tables with gtsummary and flextable.',k:['reproducible']},
+    {t:'E3 Practices: Teaching Enhancement',s:'Manual',u:'teaching.html#practice',b:'Eleven evidence-based teaching practices from the E3 fellowship, plus course design, with implementation notes for EPI 601.',k:[]},
+    {t:'Who Drinks America’s Alcohol?',s:'Writing',u:'dispatches.html#writing',b:'October 2026, Alcohol Intelligence (Substack). Nearly half of US adults reported no past-month drinking in the 2024 NSDUH, and the heaviest tenth reported 71 percent of all drinks.',k:['alcohol']},
+    {t:'How do neighborhoods impact our health?',s:'Media',u:'dispatches.html#media',b:'CIHS News, University at Albany, November 2026. A feature on three 2026 neighborhood studies: cohesion and drinking, disadvantage and obesity, and cohesion and self-rated health across racial and ethnic groups.',k:['sdoh','alcohol']}
   ];
   var TL={alcohol:'Alcohol epidemiology',sdoh:'Social determinants of health',ml:'Machine learning',longitudinal:'Survival & longitudinal data',chronic:'Chronic health outcomes',reproducible:'Reproducible research'};
   var ORD={Publication:1,Summary:2,Research:3,Funding:4,Talk:5,Course:6,Tutorial:7,Manual:8,Visualization:9,Tool:10,Writing:11,Media:12};
@@ -98,33 +109,51 @@
     {s:'Page',t:'Studio',u:'studio.html',b:'Visualizations, tools, and experiments.'}
   ];
   function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+  function ovTrap(e){
+    var f=Array.prototype.filter.call(ov.querySelectorAll('input, button, a[href]'),function(el){return !el.disabled&&el.offsetParent!==null;});
+    if(!f.length)return;
+    var first=f[0],last=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+  }
   function build(){
     ov=document.createElement('div');ov.className='mm-ov';ov.style.display='none';
     ov.innerHTML='<div class="mm-ov-panel" role="dialog" aria-modal="true" aria-label="Site search"><div class="mm-ov-head"></div><div class="mm-ov-list"></div><div class="mm-ov-foot"><span class="mm-kbd">&#8593;</span><span class="mm-kbd">&#8595;</span> navigate &nbsp; <span class="mm-kbd">&#8629;</span> open &nbsp; <span class="mm-kbd">esc</span> close</div></div>';
     document.body.appendChild(ov);
     headEl=ov.querySelector('.mm-ov-head');listEl=ov.querySelector('.mm-ov-list');
     ov.addEventListener('click',function(e){if(e.target===ov)close();});
+    listEl.addEventListener('click',function(e){ if(e.target.closest('a.mm-ov-row')) close(); });
     document.addEventListener('keydown',function(e){
       var open=ov.style.display!=='none';
       if(e.key==='Escape'&&open){close();return;}
+      if(open&&e.key==='Tab'){ovTrap(e);return;}
       if((e.key==='k'||e.key==='K')&&(e.metaKey||e.ctrlKey)){e.preventDefault();openSearch();return;}
       if(e.key==='/'&&!open&&!/INPUT|TEXTAREA/.test((e.target&&e.target.tagName)||'')){e.preventDefault();openSearch();return;}
       if(open&&(e.key==='ArrowDown'||e.key==='ArrowUp')){e.preventDefault();move(e.key==='ArrowDown'?1:-1);}
-      else if(open&&e.key==='Enter'){var r=rows[sel];if(r){e.preventDefault();window.location.href=r.u;}}
+      else if(open&&e.key==='Enter'){var r=rows[sel];if(r){e.preventDefault();close();window.location.href=r.u;}}
     });
   }
   var lastFocus=null;
   function show(){lastFocus=document.activeElement;ov.style.display='flex';document.body.style.overflow='hidden';}
   function close(){ov.style.display='none';document.body.style.overflow='';if(lastFocus&&lastFocus.focus){lastFocus.focus();lastFocus=null;}}
   function rowHtml(e,i){return '<a class="mm-ov-row'+(i===sel?' is-active':'')+'" href="'+e.u+'" data-i="'+i+'"><span class="mm-ov-label">'+esc(e.s)+'</span><span class="mm-ov-title">'+esc(e.t)+'</span><span class="mm-ov-desc">'+esc(e.b)+'</span></a>';}
-  function highlight(){listEl.querySelectorAll('.mm-ov-row').forEach(function(el){el.classList.toggle('is-active',(+el.getAttribute('data-i'))===sel);});}
-  function move(d){if(!rows.length)return;sel=(sel+d+rows.length)%rows.length;highlight();}
-  function paint(items,heading){rows=items.slice();sel=items.length?0:-1;var html=heading?'<div class="mm-ov-sec">'+heading+'</div>':'';html+=items.length?items.map(rowHtml).join(''):'<div class="mm-ov-empty">No matching items.</div>';listEl.innerHTML=html;listEl.querySelectorAll('.mm-ov-row').forEach(function(el){el.addEventListener('mousemove',function(){var i=+el.getAttribute('data-i');if(i!==sel){sel=i;highlight();}});});}
+  function highlight(scroll){
+    var active=null;
+    listEl.querySelectorAll('.mm-ov-row').forEach(function(el){
+      var on=(+el.getAttribute('data-i'))===sel;
+      el.classList.toggle('is-active',on);
+      if(on) active=el;
+    });
+    if(scroll&&active&&active.scrollIntoView) active.scrollIntoView({block:'nearest'});
+  }
+  function move(d){if(!rows.length)return;sel=(sel+d+rows.length)%rows.length;highlight(true);}
+  function paint(items,heading){rows=items.slice();sel=items.length?0:-1;var html=heading?'<div class="mm-ov-sec">'+heading+'</div>':'';html+=items.length?items.map(rowHtml).join(''):'<div class="mm-ov-empty">No matching items.</div>';listEl.innerHTML=html;listEl.querySelectorAll('.mm-ov-row').forEach(function(el){el.addEventListener('mousemove',function(){var i=+el.getAttribute('data-i');if(i!==sel){sel=i;highlight(false);}});});}
   function renderList(items,heading){items=items.slice().sort(function(a,b){return (ORD[a.s]||50)-(ORD[b.s]||50);});paint(items,heading);}
   function openTopic(key){
     if(!ov)build();
     headEl.innerHTML='<span class="mm-ov-pill">'+esc(TL[key]||key)+'</span><span class="mm-ov-count">'+IDX.filter(function(e){return e.k.indexOf(key)!==-1;}).length+' related items across the site</span>';
     renderList(IDX.filter(function(e){return e.k.indexOf(key)!==-1;}),null);show();
+    var first=listEl.querySelector('a.mm-ov-row'); if(first) first.focus();
   }
   function openSearch(){
     if(!ov)build();
@@ -137,11 +166,20 @@
 
   function wire(){
     document.querySelectorAll('[data-mm-topic]').forEach(function(el){
-      el.style.cursor='pointer';
-      el.setAttribute('role','button');
-      el.setAttribute('tabindex','0');
-      el.addEventListener('click',function(ev){ev.preventDefault();openTopic(el.getAttribute('data-mm-topic'));});
-      el.addEventListener('keydown',function(ev){ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); openTopic(el.getAttribute('data-mm-topic')); } });
+      var key=el.getAttribute('data-mm-topic');
+      var n=IDX.filter(function(e){return e.k.indexOf(key)!==-1;}).length;
+      if(n&&!el.querySelector('.mm-tag-count')){
+        var c=document.createElement('span');
+        c.className='mm-tag-count'; c.textContent=String(n);
+        el.appendChild(c);
+      }
+      if(el.tagName!=='BUTTON'){
+        el.style.cursor='pointer';
+        el.setAttribute('role','button');
+        el.setAttribute('tabindex','0');
+        el.addEventListener('keydown',function(ev){ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); openTopic(key); } });
+      }
+      el.addEventListener('click',function(ev){ev.preventDefault();openTopic(key);});
     });
     document.querySelectorAll('[data-mm-search]').forEach(function(el){
       el.addEventListener('click',function(ev){ev.preventDefault();openSearch();});
@@ -149,6 +187,7 @@
     document.querySelectorAll('[data-mm-dark]').forEach(function(el){
       el.addEventListener('click',function(ev){ev.preventDefault();toggleDark();});
     });
+    syncThemeUI();
     window.mmOpenSearch=openSearch;
   }
   function setupNav(){
@@ -165,10 +204,9 @@
   }
   /* ---------- NEWS CAP (home) ----------
      Shows only as many news items as fit beside the publications column
-     (the newest four once the columns stack), with a button that reveals
-     the rest in place. On phones the list is a swipe row and shows them all.
-     Without JS every item shows. New items go at the top of the list in
-     index.html; nothing needs pruning. */
+     (the newest four once the columns stack, including on phones), with a
+     button that reveals the rest in place. Without JS every item shows.
+     New items go at the top of the list in index.html; nothing needs pruning. */
   function setupNews(){
     var list=document.querySelector('[data-mm-news]'); if(!list) return;
     var items=[].slice.call(list.querySelectorAll('.mm-news-item'));
@@ -176,7 +214,6 @@
     if(!items.length||!pubs||pubs===col) return;
     var MIN=3, STACKED=4, open=false, timer=0, lastW=window.innerWidth;
     var mq=window.matchMedia('(max-width:820px)');
-    var phone=window.matchMedia('(max-width:640px)');   /* swipe row: nothing to cap */
     var btn=document.createElement('button');
     btn.type='button'; btn.className='mm-card-link mm-news-more';
     if(!list.id) list.id='mm-news-list';
@@ -190,7 +227,6 @@
     function fit(){
       var total=items.length, n=total, i;
       for(i=0;i<total;i++) items[i].hidden=false;
-      if(phone.matches){ btn.hidden=true; return total; }
       btn.hidden=false; btn.textContent='Earlier news';   /* in flow while measuring */
       if(!open){
         if(mq.matches) n=Math.min(total,STACKED);

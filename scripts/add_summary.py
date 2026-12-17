@@ -133,7 +133,7 @@ def render_idx(entries):
         b = e.get("search_desc", e["desc"]).replace("'", "\\'")
         k = ",".join(f"'{x}'" for x in e.get("keywords", []))
         out.append(
-            f"    {{t:'Plain-language summary: {t}',s:'Summary',u:'publications.html',"
+            f"    {{t:'Plain-language summary: {t}',s:'Summary',u:'publications.html#summaries',"
             f"b:'{b}',k:[{k}]}},"
         )
     return "\n".join(out)

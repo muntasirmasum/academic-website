@@ -35,18 +35,16 @@
   <nav class="mm-nav"><div class="mm-nav-inner">
     <a class="mm-brand" href="index.html">Muntasir Masum</a>
     <div class="mm-links">
-      <a class="mm-link" href="index.html">Home</a>
       <a class="mm-link" href="about.html">About</a>
       <a class="mm-link" href="research.html">Research</a>
       <a class="mm-link" href="publications.html">Publications</a>
       <a class="mm-link" href="dispatches.html">Dispatches</a>
       <a class="mm-link" href="teaching.html">Teaching</a>
-      <a class="mm-link active" href="studio.html">Studio</a>
-      <a class="mm-ai" href="https://mmuntasir.substack.com/" target="_blank" rel="noopener">Alcohol Intelligence&#8201;&#8599;</a>
+      <a class="mm-link active" href="studio.html" aria-current="page">Studio</a>
     </div>
     <div class="mm-nav-tools">
-      <button class="mm-iconbtn" data-mm-search aria-label="Search" title="Search · ⌘K or /"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="20.5" y1="20.5" x2="16.5" y2="16.5"></line></svg></button>
-      <button class="mm-iconbtn" data-mm-dark aria-label="Toggle dark mode" title="Toggle dark mode" style="font-size:16px">&#9680;</button>
+      <button class="mm-iconbtn" type="button" data-mm-search aria-label="Search" title="Search · ⌘K or /"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20.5" y1="20.5" x2="16.5" y2="16.5"></line></svg></button>
+      <button class="mm-iconbtn" type="button" data-mm-dark aria-label="Toggle dark mode" aria-pressed="false" title="Toggle dark mode"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.7 6.7 0 0 0 9.8 9.8z"></path></svg></button>
       <a class="mm-cv" href="cv.pdf" target="_blank" rel="noopener">CV&#8201;&#8599;</a>
     </div>
   </div></nav>
@@ -56,16 +54,16 @@
     <h1 class="mm-h1">Studio</h1>
     <p class="mm-lead">Data visualizations from my published research, open-source tools, and the occasional experiment. These are the things I build when a question needs more than a table.</p>
 
-    <div class="mm-filterbar" style="margin-top:22px">
-      <span class="mm-filter active" data-filter="all">All</span>
-      <span class="mm-filter" data-filter="viz">Visualizations</span>
-      <span class="mm-filter" data-filter="tool">Tools</span>
-      <span class="mm-filter" data-filter="learn">Learning</span>
+    <div class="mm-filterbar" style="margin-top:22px" role="group" aria-label="Filter studio sections">
+      <button type="button" class="mm-filter active" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="mm-filter" data-filter="viz" aria-pressed="false">Visualizations</button>
+      <button type="button" class="mm-filter" data-filter="tool" aria-pressed="false">Tools</button>
+      <button type="button" class="mm-filter" data-filter="learn" aria-pressed="false">Learning</button>
     </div>
 
     <!-- Visualizations -->
     <section data-cat="viz" style="margin-bottom:36px">
-      <h2 class="mm-seclabel" style="margin-top:0">Visualizations</h2>
+      <h2 class="mm-seclabel" id="visualizations" style="margin-top:0">Visualizations</h2>
       <div class="mm-vizgrid">
         <article class="mm-viz-card mm-figcard" role="button" tabindex="0" aria-haspopup="dialog"
                  data-mm-figs="weight-of-place-trajectories.png,weight-of-place-predicted-probabilities.png"
@@ -75,7 +73,7 @@
                  data-mm-paper-label="Annals of Epidemiology &middot; 2026">
           <img class="mm-viz-media mm-figthumb" src="weight-of-place-trajectories.png" alt="Three-class latent class growth model of BMI trajectories from age 16 to 38" loading="lazy">
           <div class="mm-viz-body">
-            <div class="mm-viz-metarow"><span class="mm-viz-tag">Static</span><span class="mm-eyebrow-muted">Annals of Epidemiology · 2026</span></div>
+            <div class="mm-viz-metarow"><span class="mm-viz-tag">2 figures</span><span class="mm-eyebrow-muted">Annals of Epidemiology · 2026</span><span class="mm-fig-cue">Expand</span></div>
             <h3><a class="mm-figcard-link" href="https://doi.org/10.1016/j.annepidem.2026.110246" target="_blank" rel="noopener">BMI trajectories &amp; neighborhood disadvantage</a></h3>
             <p>Three BMI trajectories from adolescence into early midlife, and how neighborhood disadvantage shifts the odds of the steepest one.</p>
           </div>
@@ -88,7 +86,7 @@
                  data-mm-paper-label="Am. J. Prev. Med. &middot; 2024">
           <img class="mm-viz-media mm-figthumb" src="alcohol-hypertension.png" alt="Four-panel bar chart of hypertension prevalence by alcohol-consumption category" loading="lazy">
           <div class="mm-viz-body">
-            <div class="mm-viz-metarow"><span class="mm-viz-tag">Static</span><span class="mm-eyebrow-muted">Am. J. Prev. Med. · 2024</span></div>
+            <div class="mm-viz-metarow"><span class="mm-viz-tag">1 figure</span><span class="mm-eyebrow-muted">Am. J. Prev. Med. · 2024</span><span class="mm-fig-cue">Expand</span></div>
             <h3><a class="mm-figcard-link" href="https://doi.org/10.1016/j.amepre.2024.05.008" target="_blank" rel="noopener">Alcohol &amp; hypertension</a></h3>
             <p>Hypertension prevalence by drinking pattern, shown four ways (measured, diagnosed, undiagnosed, and composite).</p>
           </div>
@@ -101,7 +99,7 @@
                  data-mm-paper-label="Alcohol &amp; Alcoholism &middot; 2026">
           <img class="mm-viz-media mm-figthumb" src="cohesion-heavy-drinking.png" alt="Predicted probability of heavy drinking by neighborhood cohesion and length of residence" loading="lazy">
           <div class="mm-viz-body">
-            <div class="mm-viz-metarow"><span class="mm-viz-tag">Static</span><span class="mm-eyebrow-muted">Alcohol &amp; Alcoholism · 2026</span></div>
+            <div class="mm-viz-metarow"><span class="mm-viz-tag">2 figures</span><span class="mm-eyebrow-muted">Alcohol &amp; Alcoholism · 2026</span><span class="mm-fig-cue">Expand</span></div>
             <h3><a class="mm-figcard-link" href="https://doi.org/10.1093/alcalc/agag025" target="_blank" rel="noopener">Cohesion × length of residence</a></h3>
             <p>Two predicted-probability plots showing how the protective tie strengthens the longer adults stay put.</p>
           </div>
@@ -114,7 +112,7 @@
                  data-mm-paper-label="J. Racial &amp; Ethnic Health Disparities &middot; 2026">
           <img class="mm-viz-media mm-figthumb" src="cohesion-srh-race.png" alt="Predicted probability of poor self-rated health by neighborhood cohesion score, by race and ethnicity" loading="lazy">
           <div class="mm-viz-body">
-            <div class="mm-viz-metarow"><span class="mm-viz-tag">Static</span><span class="mm-eyebrow-muted">J. Racial &amp; Ethnic Health Disparities · 2026</span></div>
+            <div class="mm-viz-metarow"><span class="mm-viz-tag">2 figures</span><span class="mm-eyebrow-muted">J. Racial &amp; Ethnic Health Disparities · 2026</span><span class="mm-fig-cue">Expand</span></div>
             <h3><a class="mm-figcard-link" href="https://doi.org/10.1007/s40615-026-03155-z" target="_blank" rel="noopener">Cohesion &#215; race &amp; ethnicity</a></h3>
             <p>The health return on cohesion is smaller for Black and Hispanic adults, leaving them worse off at the top of the scale.</p>
           </div>
@@ -143,12 +141,12 @@
 
     <!-- Tools -->
     <section data-cat="tool" style="margin-bottom:36px">
-      <h2 class="mm-seclabel" style="margin-top:0">Tools</h2>
+      <h2 class="mm-seclabel" id="tools" style="margin-top:0">Tools</h2>
       <div class="mm-tallgrid">
         <div class="mm-tallcard">
-          <div class="eyebrow">R package · on CRAN</div>
+          <div class="eyebrow">R package · CRAN v0.1.0</div>
           <h3>brfssdata</h3>
-          <p>Programmatic access to 40 years of CDC BRFSS microdata (1985–2024). Survey years are cached as parquet and queried with DuckDB, returning tibbles or ready-made srvyr survey designs with era-correct weights and strata. The hosted parquet files also work from Python, Stata, SAS, Julia, and DuckDB. Version 0.1.0, on CRAN since August 2026.</p>
+          <p>Programmatic access to 40 years of CDC BRFSS microdata (1985–2024) via parquet and DuckDB, returning tibbles or era-correct srvyr survey designs. Hosted parquet files also work from Python, Stata, SAS, and Julia.</p>
           <div class="mm-btnrow"><a class="mm-btn-sm" href="https://cran.r-project.org/web/packages/brfssdata/index.html" target="_blank" rel="noopener">CRAN&#8201;&#8599;</a><a class="mm-btn-ghost" href="https://muntasirmasum.github.io/brfssdata/" target="_blank" rel="noopener">Docs&#8201;&#8599;</a><a class="mm-btn-ghost" href="https://github.com/muntasirmasum/brfssdata" target="_blank" rel="noopener">Code&#8201;&#8599;</a></div>
         </div>
         <div class="mm-tallcard">
@@ -170,9 +168,9 @@
           <div class="mm-btnrow"><a class="mm-btn-ghost" href="https://github.com/muntasirmasum/quarto-presentation-template" target="_blank" rel="noopener">Code&#8201;&#8599;</a></div>
         </div>
         <div class="mm-tallcard">
-          <div class="eyebrow">App · macOS, Windows, web</div>
+          <div class="eyebrow">App · macOS, Windows, web · v1.0.0</div>
           <h3>Course Waiver Evaluator</h3>
-          <p>Compares a student's prior syllabus with the department's, scoring topic coverage and learning-objective alignment, showing matched excerpts and gaps, and drafting the decision email and a signed report. Everything runs on the faculty member's own device. Optional Ollama models add semantic analysis without sending student files to the cloud. Version 1.0.0, MIT license.</p>
+          <p>Compares a student's prior syllabus with the department's, scoring topic coverage, highlighting gaps, and drafting a decision email and signed report. Runs entirely on-device with optional local Ollama models.</p>
           <div class="mm-btnrow"><a class="mm-btn-sm" href="https://muntasirmasum.github.io/course-waiver-evaluator/" target="_blank" rel="noopener">Live&#8201;&#8599;</a><a class="mm-btn-ghost" href="https://github.com/muntasirmasum/course-waiver-evaluator/releases" target="_blank" rel="noopener">Download&#8201;&#8599;</a><a class="mm-btn-ghost" href="https://github.com/muntasirmasum/course-waiver-evaluator" target="_blank" rel="noopener">Code&#8201;&#8599;</a></div>
         </div>
         <div class="mm-tallcard">
@@ -217,7 +215,7 @@
     -->
 
     <section data-cat="learn">
-      <h2 class="mm-seclabel" style="margin-top:0">From the community</h2>
+      <h2 class="mm-seclabel" id="learning" style="margin-top:0">From the community</h2>
       <p class="mm-prose" style="font-size:15px;margin:0 0 16px;max-width:640px">Tools, methods, and techniques I've picked up from the open-source and research communities, a running list of what I'm learning and putting to use.</p>
       <div class="mm-tablewrap">
         <table class="mm-table">
@@ -255,8 +253,9 @@
         <div class="mm-foot-h">Explore</div>
         <div class="mm-foot-links">
           <a href="index.html">Home</a>
-          <a href="publications.html">Publications</a>
+          <a href="about.html">About</a>
           <a href="research.html">Research</a>
+          <a href="publications.html">Publications</a>
           <a href="dispatches.html">Dispatches</a>
           <a href="teaching.html">Teaching</a>
           <a href="studio.html">Studio</a>
@@ -265,6 +264,7 @@
       <div>
         <div class="mm-foot-h">Elsewhere</div>
         <div class="mm-foot-links">
+          <a href="https://mmuntasir.substack.com/" target="_blank" rel="noopener">Alcohol Intelligence</a>
           <a href="https://scholar.google.com/citations?user=3afD5JMAAAAJ&amp;hl=en&amp;inst=12410752515029022684" target="_blank" rel="noopener">Google Scholar</a>
           <a href="https://orcid.org/0000-0002-4210-2844" target="_blank" rel="noopener">ORCID</a>
           <a href="https://github.com/muntasirmasum" target="_blank" rel="noopener">GitHub</a>
@@ -275,7 +275,7 @@
         </div>
       </div>
     </div>
-    <div class="mm-foot-bottom"><div class="mm-foot-bottom-inner">&#169; 2026 Muntasir Masum &#183; Updated November 2026 &#183; <details class="mm-colophon"><summary>Colophon</summary><span class="mm-colophon-body">A plain static site, hand-editable HTML, CSS, and a little JavaScript, with no build step. Set in Newsreader and IBM Plex Sans. Versioned on GitHub, deployed on Vercel.</span></details></div></div>
+    <div class="mm-foot-bottom"><div class="mm-foot-bottom-inner">&#169; 2026 Muntasir Masum &#183; Updated December 2026 &#183; <details class="mm-colophon"><summary>Colophon</summary><span class="mm-colophon-body">A plain static site, hand-editable HTML, CSS, and a little JavaScript, with no build step. Set in Newsreader and IBM Plex Sans. Versioned on GitHub, deployed on Vercel.</span></details></div></div>
   </footer>
 
 </div>
@@ -288,7 +288,11 @@
   bar.addEventListener('click',function(e){
     var btn=e.target.closest('[data-filter]'); if(!btn)return;
     var f=btn.getAttribute('data-filter');
-    bar.querySelectorAll('[data-filter]').forEach(function(b){ b.classList.toggle('active', b===btn); });
+    bar.querySelectorAll('[data-filter]').forEach(function(b){
+      var on=(b===btn);
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on?'true':'false');
+    });
     document.querySelectorAll('[data-cat]').forEach(function(sec){
       sec.style.display=(f==='all'||sec.getAttribute('data-cat')===f)?'':'none';
     });

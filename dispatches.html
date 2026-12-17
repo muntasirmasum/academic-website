@@ -35,18 +35,16 @@
   <nav class="mm-nav"><div class="mm-nav-inner">
     <a class="mm-brand" href="index.html">Muntasir Masum</a>
     <div class="mm-links">
-      <a class="mm-link" href="index.html">Home</a>
       <a class="mm-link" href="about.html">About</a>
       <a class="mm-link" href="research.html">Research</a>
       <a class="mm-link" href="publications.html">Publications</a>
-      <a class="mm-link active" href="dispatches.html">Dispatches</a>
+      <a class="mm-link active" href="dispatches.html" aria-current="page">Dispatches</a>
       <a class="mm-link" href="teaching.html">Teaching</a>
       <a class="mm-link" href="studio.html">Studio</a>
-      <a class="mm-ai" href="https://mmuntasir.substack.com/" target="_blank" rel="noopener">Alcohol Intelligence&#8201;&#8599;</a>
     </div>
     <div class="mm-nav-tools">
-      <button class="mm-iconbtn" data-mm-search aria-label="Search" title="Search · ⌘K or /"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="20.5" y1="20.5" x2="16.5" y2="16.5"></line></svg></button>
-      <button class="mm-iconbtn" data-mm-dark aria-label="Toggle dark mode" title="Toggle dark mode" style="font-size:16px">&#9680;</button>
+      <button class="mm-iconbtn" type="button" data-mm-search aria-label="Search" title="Search · ⌘K or /"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20.5" y1="20.5" x2="16.5" y2="16.5"></line></svg></button>
+      <button class="mm-iconbtn" type="button" data-mm-dark aria-label="Toggle dark mode" aria-pressed="false" title="Toggle dark mode"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.7 6.7 0 0 0 9.8 9.8z"></path></svg></button>
       <a class="mm-cv" href="cv.pdf" target="_blank" rel="noopener">CV&#8201;&#8599;</a>
     </div>
   </div></nav>
@@ -54,9 +52,9 @@
   <!-- ===================== DISPATCHES ===================== -->
   <main class="mm-page" id="main">
     <h1 class="mm-h1">Dispatches</h1>
-    <p class="mm-lead">Talks, workshops, and writing: what I'm presenting, teaching about, and thinking through. Longer essays live on my Substack, <a class="mm-doi" href="https://mmuntasir.substack.com/" target="_blank" rel="noopener">Alcohol Intelligence</a>.</p>
+    <p class="mm-lead">Talks, workshops, and writing: what I'm presenting, teaching about, and thinking through. Longer essays live on my Substack, <a class="mm-doi" href="https://mmuntasir.substack.com/" target="_blank" rel="noopener">Alcohol Intelligence&#8201;&#8599;</a>.</p>
 
-    <h2 class="mm-seclabel tight">Talks &amp; workshops</h2>
+    <h2 class="mm-seclabel tight" id="talks">Talks &amp; workshops</h2>
     <div class="mm-accentcard">
       <div class="eyebrow">Workshop · reveal.js</div>
       <h3>AI in Epidemiology</h3>
@@ -66,36 +64,42 @@
 
     <h2 class="mm-seclabel tight">Invited talks</h2>
     <div class="mm-rows">
-      <div class="mm-row" style="justify-content:flex-start"><span class="mm-row-num">2026</span><span style="font:400 14.5px/1.5 'IBM Plex Sans',system-ui,sans-serif;color:var(--body)">&ldquo;AI-Assisted Statistical Analysis in Graduate Education.&rdquo; Faculty Innovation Fellowship Kick-off Meeting, AI &amp; Society College, University at Albany.</span></div>
-      <div class="mm-row" style="justify-content:flex-start"><span class="mm-row-num">2026</span><span style="font:400 14.5px/1.5 'IBM Plex Sans',system-ui,sans-serif;color:var(--body)">&ldquo;Agentic AI for Public Health Policy Evaluation.&rdquo; Agentic AI Convening, University at Albany.</span></div>
-      <div class="mm-row" style="justify-content:flex-start"><span class="mm-row-num">2026</span><span style="font:400 14.5px/1.5 'IBM Plex Sans',system-ui,sans-serif;color:var(--body)">&ldquo;AI-Assisted Statistical Analysis in Graduate Education.&rdquo; UAlbany AI Plus Symposium.</span></div>
-      <div class="mm-row" style="justify-content:flex-start"><span class="mm-row-num">2025</span><span style="font:400 14.5px/1.5 'IBM Plex Sans',system-ui,sans-serif;color:var(--body)">&ldquo;No Protective Effect of Moderate Drinking.&rdquo; Beyond Addiction Symposium, University at Albany.</span></div>
-      <div class="mm-row" style="justify-content:flex-start"><span class="mm-row-num">2024</span><span style="font:400 14.5px/1.5 'IBM Plex Sans',system-ui,sans-serif;color:var(--body)">&ldquo;Predictive Modeling of Cognitive Function in Early Midlife.&rdquo; CAPS Annual Conference, Cornell University.</span></div>
+      <div class="mm-row"><span class="mm-row-main"><strong>AI-Assisted Statistical Analysis in Graduate Education</strong> <span class="det">Faculty Innovation Fellowship Kick-off Meeting, AI &amp; Society College, University at Albany</span></span><span class="mm-row-date">2026</span></div>
+      <div class="mm-row"><span class="mm-row-main"><strong>Agentic AI for Public Health Policy Evaluation</strong> <span class="det">Agentic AI Convening, University at Albany</span></span><span class="mm-row-date">2026</span></div>
+      <div class="mm-row"><span class="mm-row-main"><strong>AI-Assisted Statistical Analysis in Graduate Education</strong> <span class="det">UAlbany AI Plus Symposium</span></span><span class="mm-row-date">2026</span></div>
+      <div class="mm-row"><span class="mm-row-main"><strong>No Protective Effect of Moderate Drinking</strong> <span class="det">Beyond Addiction Symposium, University at Albany</span></span><span class="mm-row-date">2025</span></div>
+      <div class="mm-row"><span class="mm-row-main"><strong>Predictive Modeling of Cognitive Function in Early Midlife</strong> <span class="det">CAPS Annual Conference, Cornell University</span></span><span class="mm-row-date">2024</span></div>
     </div>
 
     <h2 class="mm-seclabel tight">Selected conference presentations</h2>
     <div class="mm-rows">
-      <div class="mm-row" style="justify-content:flex-start"><span class="mm-row-num">2026</span><span style="font:400 14.5px/1.5 'IBM Plex Sans',system-ui,sans-serif;color:var(--body)">&ldquo;Influence of Social Vulnerability on Cardiovascular Health in Heart Failure.&rdquo; American Heart Association Scientific Sessions, Chicago, IL.</span></div>
-      <div class="mm-row" style="justify-content:flex-start"><span class="mm-row-num">2026</span><span style="font:400 14.5px/1.5 'IBM Plex Sans',system-ui,sans-serif;color:var(--body)">&ldquo;Adverse Social Determinants and Life&rsquo;s Essential 8 in Heart Failure.&rdquo; American Heart Association Scientific Sessions, Chicago, IL.</span></div>
-      <div class="mm-row" style="justify-content:flex-start"><span class="mm-row-num">2026</span><span style="font:400 14.5px/1.5 'IBM Plex Sans',system-ui,sans-serif;color:var(--body)">&ldquo;Sleep Duration and Cardiometabolic Risk in U.S. Adults.&rdquo; IAPHS Annual Conference.</span></div>
-      <div class="mm-row" style="justify-content:flex-start"><span class="mm-row-num">2025</span><span style="font:400 14.5px/1.5 'IBM Plex Sans',system-ui,sans-serif;color:var(--body)">&ldquo;Historical Redlining and Binge Drinking in Early Midlife.&rdquo; IAPHS, Pittsburgh, PA.</span></div>
-      <div class="mm-row" style="justify-content:flex-start"><span class="mm-row-num">2025</span><span style="font:400 14.5px/1.5 'IBM Plex Sans',system-ui,sans-serif;color:var(--body)">&ldquo;Predictive Modeling of Cognitive Function.&rdquo; Population Association of America (PAA).</span></div>
-      <div class="mm-row" style="justify-content:flex-start"><span class="mm-row-num">2024</span><span style="font:400 14.5px/1.5 'IBM Plex Sans',system-ui,sans-serif;color:var(--body)">&ldquo;Frequent Alcohol Consumption, Binge Drinking and Hypertension.&rdquo; PAA, Columbus, OH.</span></div>
+      <div class="mm-row"><span class="mm-row-main"><strong>Influence of Social Vulnerability on Cardiovascular Health in Heart Failure</strong> <span class="det">American Heart Association Scientific Sessions, Chicago, IL</span></span><span class="mm-row-date">2026</span></div>
+      <div class="mm-row"><span class="mm-row-main"><strong>Adverse Social Determinants and Life&rsquo;s Essential 8 in Heart Failure</strong> <span class="det">American Heart Association Scientific Sessions, Chicago, IL</span></span><span class="mm-row-date">2026</span></div>
+      <div class="mm-row"><span class="mm-row-main"><strong>Sleep Duration and Cardiometabolic Risk in U.S. Adults</strong> <span class="det">IAPHS Annual Conference</span></span><span class="mm-row-date">2026</span></div>
+      <div class="mm-row"><span class="mm-row-main"><strong>Historical Redlining and Binge Drinking in Early Midlife</strong> <span class="det">IAPHS, Pittsburgh, PA</span></span><span class="mm-row-date">2025</span></div>
+      <div class="mm-row"><span class="mm-row-main"><strong>Predictive Modeling of Cognitive Function</strong> <span class="det">Population Association of America (PAA)</span></span><span class="mm-row-date">2025</span></div>
+      <div class="mm-row"><span class="mm-row-main"><strong>Frequent Alcohol Consumption, Binge Drinking and Hypertension</strong> <span class="det">PAA, Columbus, OH</span></span><span class="mm-row-date">2024</span></div>
     </div>
     <div style="margin-top:18px"><a class="mm-link-strong" href="cv.pdf" target="_blank" rel="noopener">Full talk history: CV&#8201;&#8599;</a></div>
 
-    <h2 class="mm-seclabel">In the media</h2>
+    <h2 class="mm-seclabel" id="media">In the media</h2>
     <div class="mm-rows">
       <div class="mm-row"><span class="mm-row-main"><a class="mm-wnote-link" href="https://www.albany.edu/cihs/news/2026-how-do-neighborhoods-impact-our-health-muntasir-masums-research-explains" target="_blank" rel="noopener">How do neighborhoods impact our health?&#8201;&#8599;</a> <span class="det"><em>CIHS News</em>, University at Albany: three 2026 studies on neighborhood cohesion and drinking, neighborhood disadvantage and obesity, and racial and ethnic differences in the health return on cohesion.</span></span><span class="mm-row-date">Nov 2026</span></div>
     </div>
 
-    <h2 class="mm-seclabel">Writing &amp; notes</h2>
+    <h2 class="mm-seclabel" id="writing">Writing &amp; notes</h2>
     <div class="mm-rows">
       <div class="mm-row" style="flex-direction:column;align-items:stretch;gap:0;padding:18px 0">
-        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><a class="mm-wnote-link" href="https://mmuntasir.substack.com/p/who-drinks-americas-alcohol" target="_blank" rel="noopener">Who Drinks America&#8217;s Alcohol?&#8201;&#8599;</a><span style="flex:none;font:400 13px 'IBM Plex Sans',system-ui,sans-serif;color:var(--muted2)">Oct 2026</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><a class="mm-wnote-link" href="https://mmuntasir.substack.com/p/who-drinks-americas-alcohol" target="_blank" rel="noopener">Who Drinks America&#8217;s Alcohol?&#8201;&#8599;</a><span class="mm-row-date">Oct 2026</span></div>
         <p style="font:400 14.5px/1.55 'IBM Plex Sans',system-ui,sans-serif;color:var(--muted);margin:8px 0 10px">In the 2024 National Survey on Drug Use and Health, nearly half of adults reported no drinking in the past month, and the heaviest tenth reported 71 percent of all drinks.</p>
         <span class="mm-pill" style="align-self:flex-start">Alcohol</span>
       </div>
+    </div>
+    <div class="mm-accentcard" style="margin-top:18px">
+      <div class="eyebrow">Newsletter · Substack</div>
+      <h3>Alcohol Intelligence</h3>
+      <p>Essays on who drinks, how much, and what public health data can and cannot tell us about alcohol.</p>
+      <div class="mm-btnrow"><a class="mm-btn-sm" href="https://mmuntasir.substack.com/" target="_blank" rel="noopener">Read on Substack&#8201;&#8599;</a></div>
     </div>
 
     <h2 class="mm-seclabel">On LinkedIn</h2>
@@ -106,15 +110,6 @@
       <div class="mm-row"><span class="mm-row-main"><a class="mm-wnote-link" href="https://www.linkedin.com/posts/muntasirmasum_data-visualization-in-r-activity-7450396522300612608-H4b7" target="_blank" rel="noopener">Data visualization in R&#8201;&#8599;</a> <span class="det">An interactive lecture deck from EPI 553: grammar of graphics, perception, accessibility, and interactive plots.</span></span><span class="mm-row-date">Apr 2026</span></div>
       <div class="mm-row"><span class="mm-row-main"><a class="mm-wnote-link" href="https://www.linkedin.com/posts/muntasirmasum_quarto-typst-academic-cv-template-activity-7445196249118449664-F_Zp" target="_blank" rel="noopener">Quarto + Typst CV template&#8201;&#8599;</a> <span class="det">An open template that builds a formatted academic CV straight from YAML and BibTeX.</span></span><span class="mm-row-date">Apr 2026</span></div>
       <div class="mm-row"><span class="mm-row-main"><a class="mm-wnote-link" href="https://www.linkedin.com/posts/muntasirmasum_publication-ready-tables-in-r-activity-7437214819016990720-_2wE" target="_blank" rel="noopener">Publication-ready tables in R&#8201;&#8599;</a> <span class="det">Survey-weighted Table 1 and regression tables with gtsummary and flextable, using NHIS data.</span></span><span class="mm-row-date">Mar 2026</span></div>
-    </div>
-
-    <div style="margin-top:26px;background:var(--accent-tint);border:1px solid var(--accent);border-radius:12px;padding:20px 22px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap">
-      <div style="min-width:0">
-        <div style="font:500 13px/1.3 'IBM Plex Sans',system-ui,sans-serif;color:var(--muted2)">Newsletter</div>
-        <div style="font:600 20px 'Newsreader',Georgia,serif;color:var(--ink);margin-top:2px">Alcohol Intelligence</div>
-        <div style="font:400 14px/1.5 'IBM Plex Sans',system-ui,sans-serif;color:var(--muted);max-width:480px;margin-top:3px">Essays on who drinks, how much, and what public health data can and cannot tell us about alcohol.</div>
-      </div>
-      <a class="mm-btn" href="https://mmuntasir.substack.com/" target="_blank" rel="noopener">Read on Substack&#8201;&#8599;</a>
     </div>
   </main>
 
@@ -137,8 +132,9 @@
         <div class="mm-foot-h">Explore</div>
         <div class="mm-foot-links">
           <a href="index.html">Home</a>
-          <a href="publications.html">Publications</a>
+          <a href="about.html">About</a>
           <a href="research.html">Research</a>
+          <a href="publications.html">Publications</a>
           <a href="dispatches.html">Dispatches</a>
           <a href="teaching.html">Teaching</a>
           <a href="studio.html">Studio</a>
@@ -147,6 +143,7 @@
       <div>
         <div class="mm-foot-h">Elsewhere</div>
         <div class="mm-foot-links">
+          <a href="https://mmuntasir.substack.com/" target="_blank" rel="noopener">Alcohol Intelligence</a>
           <a href="https://scholar.google.com/citations?user=3afD5JMAAAAJ&amp;hl=en&amp;inst=12410752515029022684" target="_blank" rel="noopener">Google Scholar</a>
           <a href="https://orcid.org/0000-0002-4210-2844" target="_blank" rel="noopener">ORCID</a>
           <a href="https://github.com/muntasirmasum" target="_blank" rel="noopener">GitHub</a>
@@ -157,7 +154,7 @@
         </div>
       </div>
     </div>
-    <div class="mm-foot-bottom"><div class="mm-foot-bottom-inner">&#169; 2026 Muntasir Masum &#183; Updated November 2026 &#183; <details class="mm-colophon"><summary>Colophon</summary><span class="mm-colophon-body">A plain static site, hand-editable HTML, CSS, and a little JavaScript, with no build step. Set in Newsreader and IBM Plex Sans. Versioned on GitHub, deployed on Vercel.</span></details></div></div>
+    <div class="mm-foot-bottom"><div class="mm-foot-bottom-inner">&#169; 2026 Muntasir Masum &#183; Updated December 2026 &#183; <details class="mm-colophon"><summary>Colophon</summary><span class="mm-colophon-body">A plain static site, hand-editable HTML, CSS, and a little JavaScript, with no build step. Set in Newsreader and IBM Plex Sans. Versioned on GitHub, deployed on Vercel.</span></details></div></div>
   </footer>
 
 </div>

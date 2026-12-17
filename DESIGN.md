@@ -207,12 +207,14 @@ for accent-colored *text*, `var(--accent)` for accent-colored *fills*.
 - **gold family**: one job only, "under review / planned" status (pills).
   Not decorative.
 
-Dark theme values (`.quarto-dark`): bg #141118, surface #1f1b27, ink #f4f2f8,
-body #cdc9d6, muted #aaa6b5, muted2 #928da0, faint #888296, border #332e3e,
-hair #28232f, btnborder #4a4456, accent #7a4fb0, accent-text #cbb1e8,
-accent-hover #6b41a0, accent-tint #2a2138, accent-underline #4a3b60,
-gold-tint #332b16, gold-text #d8b84e. Never hard-code a hex in page markup;
-add or reuse a var so dark mode keeps working.
+- **Dark theme values** (`.quarto-dark`): bg #141118, surface #1f1b27, ink #f4f2f8,
+  body #cdc9d6, muted #aaa6b5, muted2 #928da0, faint #888296, border #332e3e,
+  hair #28232f, btnborder #4a4456, accent #7a4fb0, accent-text #cbb1e8,
+  accent-text-hover #e4d5f7, accent-hover #6b41a0, accent-tint #2a2138,
+  accent-underline #4a3b60, gold-tint #332b16, gold-text #d8b84e. Never
+  hard-code a hex in page markup; add or reuse a var so dark mode keeps working.
+  Always use `var(--accent-text-hover)` (not `var(--accent)`) on text link hover
+  states so dark-mode links stay WCAG AA compliant.
 
 **Theme choice.** A stored choice (`localStorage` key `mm-theme`) wins. With
 none, the site follows the visitor's system setting. The rule lives in two
@@ -266,10 +268,12 @@ carry no arrow. Journal names are italic, followed by a comma and the year.
 - The chronology pattern is `.mm-rows`: flex rows separated by hairlines, the
   first opened by an `ink` rule; bold item with its detail on the line below,
   nowrap date on the right.
-- Breakpoints: **1050px** nav collapses to hamburger (injected by site.js);
-  **820px** all grids go single-column and display type steps down;
-  **640px / 480px / 340px** compact type and spacing, and Home switches to
-  link tiles and swipe rows. Chronological lists are always newest-first.
+- Breakpoints: **920px** nav collapses to hamburger (injected by site.js);
+  **820px** all grids go single-column (summary grid drops from 3-up to 2-up)
+  and display type steps down; **640px / 480px / 340px** compact type and
+  spacing, and Home switches to quick-link tiles and a publications swipe row
+  (news stays vertical behind `Earlier news`). Chronological lists are always
+  newest-first.
 
 ## Elevation & Depth
 
@@ -305,24 +309,31 @@ support. Nothing animates on scroll or on load.
 
 Token values in the front matter; behavioral notes:
 
-- **Nav** (`.mm-nav`): sticky, translucent, 1080px inner row — serif brand,
-  page links, "Alcohol Intelligence" accent link, search / dark-mode icon
-  buttons, outlined CV button. Active page link = 600 weight, accent color.
+- **Nav** (`.mm-nav`): sticky, translucent, 1080px inner row — serif brand
+  (links home), six internal page links (`About` through `Studio`), search /
+  dark-mode SVG icon buttons (36×36px hit targets), outlined CV button. Active
+  page link = 600 weight, accent color, bottom underline. `Alcohol Intelligence`
+  lives in the Home hero, Dispatches, and Footer `Elsewhere`.
 - **Hero** (home only): a two-column grid. Left: name, role, affiliation, the
   intro set as a serif lead, then the action row (filled email circle, tinted
-  "Alcohol Intelligence ↗" pill, five outlined social circles). Right: the
-  circular portrait. `.mm-hero-id` wraps name, role, and affiliation and
-  becomes `display:contents` on phones so the name can sit beside the portrait.
+  "Alcohol Intelligence ↗" pill, five outlined social circles with inline SVGs).
+  Right: the circular portrait with a subtle `1px` border ring. `.mm-hero-id`
+  wraps name, role, and affiliation and becomes `display:contents` on phones so
+  the name can sit beside the portrait.
 - **Rows and columns** (home): `.mm-grid3 > .mm-card` are ruled columns (an
-  `ink` rule on top, no box); `.mm-pub-card` is a ruled row with an italic
-  journal line, a serif title, and one sentence.
+  `ink` rule on top, no box, flex column so action links align on one baseline);
+  `.mm-pub-card` is a ruled row with an italic journal line, a serif title, and
+  one sentence.
 - **Cards**: `.mm-card` (generic, hover-lift; publications selected grid),
   `.mm-tallcard` (label + serif h3 + flexing description), `.mm-accentcard`
-  (left accent bar), `.mm-viz-card` (media on top, studio). Whole cards are
-  links where a primary target exists.
-- **Chips & pills**: `.mm-tag` outlined interest chips (open the topic overlay
-  via `data-mm-topic`; About only); `.mm-pill` outlined topic pills;
-  `.mm-ur-pill` gold status; `.mm-filter` studio filter (active = filled primary).
+  (left accent bar), `.mm-viz-card` (media on top, studio), `.mm-sumgrid`
+  (3-up desktop grid for plain-language summary PDFs with a bottom-tapered
+  thumbnail). Whole cards are links where a primary target exists.
+- **Chips & pills**: `.mm-tag` interactive `<button>` interest chips with live
+  item counts (open the topic overlay via `data-mm-topic`; About only);
+  `.mm-pill` outlined topic pills; `.mm-ur-pill` gold status (right-aligned in
+  `.mm-ur-row` hairline rows); `.mm-filter` studio `<button>` filter (active =
+  filled primary).
 - **Buttons**: `.mm-btn` filled primary, `.mm-btn-ghost` outlined,
   `.mm-cv` outlined-to-filled. One filled button per card, max.
 - **Note boxes**: `.mm-note` (tint + accent bar + a sentence-case label in accent), `.mm-evalbox` (tint only).
@@ -331,18 +342,21 @@ Token values in the front matter; behavioral notes:
 - **CTA band** (`.mm-callout`): full-width primary-tint strip above the footer
   on every page — serif title, short text, one filled button.
 - **Footer** (`.mm-footer`): surface background, 1.4fr/1fr/1fr grid —
-  identity block, Explore links, Elsewhere links; hairline bottom bar with ©.
+  identity block, Explore links (Home + all six interior pages), Elsewhere
+  links (including Alcohol Intelligence); hairline bottom bar with ©.
   At ≤820px the identity block spans the width and the two link lists sit side by side.
-- **Swipe rows** (home, ≤640px): `[data-mm-carousel]` on `.mm-pub-list` and
-  `.mm-news-list` turns the column into a sideways row with native scroll-snap,
-  cards at 86% / 80% width so the next one peeks, bled to the screen edge. A
-  `.mm-car-count` readout ("2 / 15") sits under each row. No arrows, no autoplay.
+- **Swipe row** (home, ≤640px): `[data-mm-carousel]` on `.mm-pub-list` turns
+  selected publications into a sideways row with native scroll-snap, cards at
+  86% width so the next one peeks, bled to the screen edge. A `.mm-car-count`
+  readout ("1 / 4") sits under the row. No arrows, no autoplay. News remains a
+  vertical list capped at four items with `Earlier news`.
 - **Quick links** (home, ≤640px): `.mm-quicklinks`, three 44px link tiles that
   replace the `.mm-grid3` section cards; only one of the two is ever rendered.
-- **Search overlay** (`.mm-ov`, in site.js): ⌘K or `/`, curated index,
-  arrow-key navigation. **Topic overlay** reuses the same panel for chip taps.
-- **Body map** (research): 340px figure + driver chips + hover-highlight
-  region list; self-contained script in research.html.
+- **Search overlay** (`.mm-ov`, in site.js): ⌘K or `/`, curated index with
+  section anchors, arrow-key navigation with scroll-into-view, and focus trap.
+  **Topic overlay** reuses the same panel for chip taps.
+- **Body map** (research): 340px violet-blended figure + `<button>` driver chips
+  + click-to-pin / hover-preview region list; self-contained script in research.html.
 
 ## Do's and Don'ts
 
@@ -353,9 +367,9 @@ Token values in the front matter; behavioral notes:
   in `site.js` when adding a publication, talk, or page section — otherwise
   search won't find it.
 - **Do** add home news at the top of the `data-mm-news` list and never prune it;
-  `site.js` (`setupNews`) shows what fits beside the publication cards, the newest
-  four once the columns stack, and reveals the rest in place. At ≤640px the list
-  is a swipe row and shows every item.
+  `site.js` (`setupNews`) shows what fits beside the publication cards, and the
+  newest four once the columns stack (tablets and phones), revealing the rest in
+  place.
 - **Do** edit nav/CTA/footer on **all seven pages** — chrome is repeated inline
   (no templating).
 - **Do** keep the copy conventions above: no spaced em dashes, no all-caps
@@ -369,7 +383,7 @@ Token values in the front matter; behavioral notes:
   beyond the standard lift. No scroll-triggered or page-load animation.
 - **Don't** hand-draw SVG imagery, and don't publish a striped placeholder;
   park the card in a comment until a real figure exists.
-- **Don't** load Iconify on pages that don't already use it (currently home only).
+- **Don't** load Iconify or third-party icon runtimes; inline crisp SVGs directly.
 
 ## Content Conventions
 
@@ -381,7 +395,9 @@ line, and Teaching "reach out" — not in the footer.
 ## Implementation Notes
 
 `design-port/` layout: seven pages + `404.html`, one `site.css` (tokens +
-all components), one `site.js` (dark-mode persistence + theme-color sync,
-⌘K search with curated `IDX`/`NAV` arrays, topic pop-ups, hamburger injection
-≤1050px, home news cap, swipe-row counter). Hamburger and search are progressive enhancements behind the
-`.mm-js` class. Validate this file with `npx @google/design.md lint DESIGN.md`.
+all components + `@media print`), one `site.js` (dark-mode persistence +
+theme-color/icon sync + `mm-theme-change` event, ⌘K search with anchored
+`IDX`/`NAV` arrays, topic pop-ups with live counts, hamburger injection ≤920px,
+home news cap, publications swipe-row counter). Hamburger and search are
+progressive enhancements behind the `.mm-js` class. Validate this file with
+`npx @google/design.md lint DESIGN.md`.
