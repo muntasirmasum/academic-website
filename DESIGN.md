@@ -326,7 +326,8 @@ Token values in the front matter; behavioral notes:
   one sentence.
 - **Cards**: `.mm-card` (generic, hover-lift; publications selected grid),
   `.mm-tallcard` (label + serif h3 + flexing description), `.mm-accentcard`
-  (left accent bar), `.mm-viz-card` (media on top, studio), `.mm-sumgrid`
+  (left accent bar), `.mm-viz-card` (media on top, studio), `.mm-feature` (with
+  `.mm-viz-card`: one full-width card, picture left, studio), `.mm-sumgrid`
   (3-up desktop grid for plain-language summary PDFs with a bottom-tapered
   thumbnail). Whole cards are links where a primary target exists.
 - **Chips & pills**: `.mm-tag` interactive `<button>` interest chips with live

@@ -21,6 +21,7 @@ alcohol-map.json     Country outlines and coverage for that page's map
 404.html             Not-found page
 site.css             All design tokens + .mm-* components (one file)
 site.js              Dark mode, ⌘K search, topic pop-ups, mobile nav, home news cap + swipe-row counter
+alcohol-map.png      Picture of that map for the Studio card
 og-card.png          Link-preview image (1200 x 630), built from scripts/og-card.html
 DESIGN.md            Design system (design.md spec — tokens + rules)
 DEPLOY.md            Hosting steps (Vercel / GitHub Pages)
