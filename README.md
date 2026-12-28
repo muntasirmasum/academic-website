@@ -16,6 +16,8 @@ publications.html    Selected grid, by-year list, under review
 dispatches.html      Talks, media, writing
 teaching.html        Courses, mentoring
 studio.html          Data-viz gallery
+alcohol-data.html    Alcohol data resources (map, age chart, filters), built elsewhere, see below
+alcohol-map.json     Country outlines and coverage for that page's map
 404.html             Not-found page
 site.css             All design tokens + .mm-* components (one file)
 site.js              Dark mode, ⌘K search, topic pop-ups, mobile nav, home news cap + swipe-row counter
@@ -30,6 +32,11 @@ DEPLOY.md            Hosting steps (Vercel / GitHub Pages)
   components, do's & don'ts. AI coding agents should read it first.
 - Nav, CTA banner, and footer are repeated inline on **every page** — a chrome
   change means editing all seven pages.
+- `alcohol-data.html` and `alcohol-map.json` are generated in a separate project
+  folder, `alcohol-data-resources`. Don't edit them here. Change the files in that
+  project, run `build_countries.py` and then `build_page.py`, and copy both files
+  from its `preview/` folder. The build takes the nav, CTA banner, and footer from
+  `studio.html`, so after a chrome change rebuild the page and copy it again.
 - When adding a publication/talk/section, add a matching entry to the `IDX`
   array in `site.js` so site search can find it.
 - Chronological lists are newest-first. Colors only via the CSS variables in

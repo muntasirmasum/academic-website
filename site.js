@@ -81,6 +81,7 @@
     {t:'Alcohol & hypertension',s:'Visualization',u:'studio.html#visualizations',b:'A four-panel figure of hypertension prevalence by drinking pattern (measured, diagnosed, undiagnosed, composite). Am. J. Prev. Med., 2024.',k:['alcohol','chronic']},
     {t:'Cohesion × length of residence',s:'Visualization',u:'studio.html#visualizations',b:'Predicted probability of heavy and binge drinking by neighborhood cohesion, across length of residence and sex. Alcohol & Alcoholism, 2026.',k:['alcohol','sdoh']},
     {t:'Cohesion × race & ethnicity',s:'Visualization',u:'studio.html#visualizations',b:'Predicted probability of poor self-rated health across the cohesion scale, by race and ethnicity, plus the matching forest plot. J. Racial & Ethnic Health Disparities, 2026.',k:['sdoh']},
+    {t:'Alcohol data resources',s:'Tool',u:'alcohol-data.html',b:'A checked list of 80 datasets for alcohol research, with a map of 190 countries, the ages each study covers, and how to get the data.',k:['alcohol']},
     {t:'brfssdata (R package)',s:'Tool',u:'studio.html#tools',b:'Programmatic access to CDC BRFSS microdata, 1985-2024. Parquet-backed storage, DuckDB queries, and ready-made srvyr survey designs. Version 0.1.0 on CRAN.',k:['reproducible']},
     {t:'Grant Radar',s:'Tool',u:'studio.html#tools',b:'A weekly dashboard turning NIH funding notices into structured, searchable cards. R + Quarto.',k:['reproducible']},
     {t:'Quarto + Typst CV template',s:'Tool',u:'studio.html#tools',b:'A reproducible, data-driven academic CV. One render produces the PDF.',k:['reproducible']},
