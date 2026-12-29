@@ -18,6 +18,8 @@ teaching.html        Courses, mentoring
 studio.html          Data-viz gallery
 alcohol-data.html    Alcohol data resources (map, age chart, filters), built elsewhere, see below
 alcohol-map.json     Country outlines and coverage for that page's map
+year-2026.html       2026 in one picture (interactive), built elsewhere, see below
+year-2026.png        Its link-preview image and Studio card picture (1200 x 630)
 404.html             Not-found page
 site.css             All design tokens + .mm-* components (one file)
 site.js              Dark mode, ⌘K search, topic pop-ups, mobile nav, home news cap + swipe-row counter
@@ -38,6 +40,11 @@ DEPLOY.md            Hosting steps (Vercel / GitHub Pages)
   project, run `build_countries.py` and then `build_page.py`, and copy both files
   from its `preview/` folder. The build takes the nav, CTA banner, and footer from
   `studio.html`, so after a chrome change rebuild the page and copy it again.
+- `year-2026.html` is built in its own project,
+  [year-in-review](https://github.com/muntasirmasum/year-in-review). Don't edit it here.
+  Build the page there with `node make.mjs 2026`, then copy it in with
+  `python3 scripts/add_year_page.py 2026 ~/projects/year-in-review/out/2026/page/index.html`,
+  which adds the icon, the link-preview tags, a link back to the site, and a link to the code.
 - When adding a publication/talk/section, add a matching entry to the `IDX`
   array in `site.js` so site search can find it.
 - Chronological lists are newest-first. Colors only via the CSS variables in

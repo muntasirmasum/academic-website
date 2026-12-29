@@ -77,6 +77,7 @@
     {t:'Plain-language summary: Does staying put protect?',s:'Summary',u:'publications.html#summaries',b:'One-page summary of the Alcohol and Alcoholism paper on neighborhood cohesion, length of residence, and drinking.',k:['alcohol','sdoh']},
     {t:'Plain-language summary: The weight of place',s:'Summary',u:'publications.html#summaries',b:'One-page summary of the Annals of Epidemiology paper on neighborhood disadvantage and obesity trajectories.',k:['sdoh','chronic']},
     /* SUMMARIES:END */
+    {t:'2026 in one picture',s:'Visualization',u:'year-2026.html',b:'My year as an epidemiologist, drawn as an interactive ring from January to December: papers, courses, grants, software, essays, talks, and days of coding.',k:['reproducible']},
     {t:'BMI trajectories & neighborhood disadvantage',s:'Visualization',u:'studio.html#visualizations',b:'Three BMI trajectories from age 16 to 38, and how neighborhood concentrated disadvantage shifts the odds of the steepest one. Annals of Epidemiology, 2026.',k:['sdoh','longitudinal','chronic']},
     {t:'Alcohol & hypertension',s:'Visualization',u:'studio.html#visualizations',b:'A four-panel figure of hypertension prevalence by drinking pattern (measured, diagnosed, undiagnosed, composite). Am. J. Prev. Med., 2024.',k:['alcohol','chronic']},
     {t:'Cohesion × length of residence',s:'Visualization',u:'studio.html#visualizations',b:'Predicted probability of heavy and binge drinking by neighborhood cohesion, across length of residence and sex. Alcohol & Alcoholism, 2026.',k:['alcohol','sdoh']},
